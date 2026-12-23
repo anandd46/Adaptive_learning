@@ -5,7 +5,7 @@
 import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, BookOpen, Brain, Target, Calendar,
-  BarChart3, Star, Settings, LogOut, GraduationCap,
+  BarChart3, Settings, LogOut, GraduationCap,
   Users, TrendingUp, FlaskConical, Menu, X, Zap
 } from 'lucide-react'
 import { useState } from 'react'
@@ -21,8 +21,8 @@ const studentNav = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/courses', icon: BookOpen, label: 'Courses' },
   { to: '/learning-path', icon: Target, label: 'Learning Path' },
+  { to: '/knowledge-graph', icon: GraduationCap, label: 'Knowledge Graph' },
   { to: '/tutor', icon: Brain, label: 'AI Tutor' },
-  { to: '/recommendations', icon: Star, label: 'Recommendations' },
   { to: '/study-plan', icon: Calendar, label: 'Study Plan' },
   { to: '/analytics', icon: BarChart3, label: 'Analytics' },
 ]

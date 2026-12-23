@@ -1,0 +1,118 @@
+{
+  "model_name": "logistic_regression",
+  "task": "mastery_classification",
+  "dataset_version": "1.0",
+  "random_seed": 42,
+  "n_train_samples": 14,
+  "n_features": 14,
+  "feature_columns": [
+    "recent_accuracy",
+    "average_accuracy",
+    "accuracy_trend",
+    "avg_time_per_question_seconds",
+    "retry_rate",
+    "hint_usage_rate",
+    "attempt_count",
+    "mastery_score",
+    "mastery_confidence",
+    "engagement_score",
+    "overall_mastery",
+    "current_streak_days",
+    "has_active_gap",
+    "gap_score"
+  ],
+  "classes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "trained_at": "2026-11-14T14:15:17.332826+00:00",
+  "data_label": "SYNTHETIC / DEMO \u2014 NOT FOR RESEARCH CONCLUSIONS",
+  "model_version": "20261114_v3_canonical_noleak",
+  "eval_metrics": {
+    "model_name": "logistic_regression",
+    "task": "mastery_classification",
+    "n_test_samples": 5,
+    "accuracy": 0.2,
+    "precision": 0.06666666666666667,
+    "recall": 0.2,
+    "f1_score": 0.1,
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "2": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1-score": 0.5,
+        "support": 1.0
+      },
+      "3": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "accuracy": 0.2,
+      "macro avg": {
+        "precision": 0.08333333333333333,
+        "recall": 0.25,
+        "f1-score": 0.125,
+        "support": 5.0
+      },
+      "weighted avg": {
+        "precision": 0.06666666666666667,
+        "recall": 0.2,
+        "f1-score": 0.1,
+        "support": 5.0
+      }
+    },
+    "classes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "data_label": "SYNTHETIC / DEMO \u2014 NOT FOR RESEARCH CONCLUSIONS",
+    "roc_auc": null,
+    "research_note": "RETROSPECTIVE CLASSIFICATION: classifies current mastery state. mastery_level_encoded REMOVED to prevent direct target leakage. SYNTHETIC/DEMO \u2014 NOT FOR RESEARCH CONCLUSIONS."
+  },
+  "model_path": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\mastery_classification\\logistic_regression\\v20261114_v3_canonical_noleak\\model.joblib",
+  "saved_at": "2026-11-14T14:15:18.359401+00:00"
+}

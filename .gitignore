@@ -43,19 +43,37 @@ models/**/*.h5
 models/**/*.pt
 models/**/*.pth
 models/**/*.onnx
+backend/models/**/*.pkl
+backend/models/**/*.joblib
+ml_pipeline/models/**/*.pkl
+ml_pipeline/artifacts/**/*.pkl
+ml_pipeline/artifacts/**/*.joblib
+ml_pipeline/experiments/**/*.pkl
 # Keep metadata JSON
 !models/**/*.json
 !models/**/*.yaml
+!backend/models/**/*.json
 
 # Data files (use DVC or document separately)
+KT1/
+contents/
 data/raw/**
 data/processed/**
+ml_pipeline/data/
+ml_pipeline/results/*.npy
+ml_pipeline/results/question_attempt_counts.json
+# Local SQLite database snapshots
+*.db
+*.sqlite
+!backend/test.db
 # Keep synthetic demo data
 !data/synthetic/**
 !data/**/.gitkeep
 
 # Vector store database
 rag/chroma_db/
+backend/rag/chroma_db/
+**/rag/chroma_db/
 *.chroma
 chroma.sqlite3
 

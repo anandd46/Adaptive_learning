@@ -520,37 +520,111 @@ class RAGChunk(Base, UUIDMixin, TimestampMixin):
     document = relationship("RAGDocument", back_populates="chunks")
 
 
-# ─── Knowledge Graph ──────────────────────────────────────────────────────────
+# ─── Knowledge Graph (Phase 9) ───────────────────────────────────────────────
 
 class KnowledgeGraphNode(Base, UUIDMixin, TimestampMixin):
-    """A node in the educational knowledge graph."""
+    """
+    A node in the educational knowledge graph (Phase 9).
+
+    A node may represent a DOMAIN, TOPIC, SUBTOPIC, CONCEPT, or SKILL.
+    It may optionally link to an existing Topic ORM object via topic_id,
+    but can also exist independently of the course/topic hierarchy.
+
+    STATUS LIFECYCLE:
+      active   → published, participates in traversal
+      draft    → being authored, excluded from student-facing traversal
+      archived → soft-deleted, excluded from traversal, retained for history
+    """
     __tablename__ = "knowledge_graph_nodes"
 
     node_type = Column(String(50), nullable=False)  # DOMAIN|TOPIC|SUBTOPIC|CONCEPT|SKILL
-    label = Column(String(255), nullable=False)
+    label = Column(String(255), nullable=False, index=True)
+    description = Column(Text, nullable=True)
+    subject = Column(String(100), nullable=True, index=True)   # e.g. "Computer Science"
+    domain = Column(String(100), nullable=True, index=True)    # e.g. "Algorithms"
+    difficulty_level = Column(String(20), nullable=True)        # beginner|intermediate|advanced
+    status = Column(String(20), nullable=False, default="active")  # active|draft|archived
     topic_id = Column(UUID(as_uuid=True), ForeignKey("topics.id", ondelete="SET NULL"), nullable=True)
-    attributes = Column(JSON, default=dict)
+    attributes = Column(JSON, default=dict)  # extensible metadata
 
     topic = relationship("Topic", back_populates="knowledge_graph_nodes")
-    outgoing_edges = relationship("KnowledgeGraphEdge", foreign_keys="KnowledgeGraphEdge.source_node_id", back_populates="source_node")
-    incoming_edges = relationship("KnowledgeGraphEdge", foreign_keys="KnowledgeGraphEdge.target_node_id", back_populates="target_node")
+    outgoing_edges = relationship(
+        "KnowledgeGraphEdge",
+        foreign_keys="KnowledgeGraphEdge.source_node_id",
+        back_populates="source_node",
+        cascade="all, delete-orphan",
+    )
+    incoming_edges = relationship(
+        "KnowledgeGraphEdge",
+        foreign_keys="KnowledgeGraphEdge.target_node_id",
+        back_populates="target_node",
+        cascade="all, delete-orphan",
+    )
 
 
 class KnowledgeGraphEdge(Base, UUIDMixin, TimestampMixin):
-    """A directed edge in the knowledge graph."""
+    """
+    A directed typed edge in the educational knowledge graph (Phase 9).
+
+    PROVENANCE REQUIREMENT:
+      Every edge must record its origin (source_type).  This ensures that
+      prerequisite relationships are traceable and auditable.  An edge with
+      source_type=DEMO must never be presented as academically validated.
+
+    WEIGHT SEMANTICS:
+      weight ∈ [0.0, 1.0] — engineering parameter representing the relative
+      strength of the relationship.  Does NOT represent a causal coefficient.
+
+    CONFIDENCE SEMANTICS:
+      confidence ∈ [0.0, 1.0] — curator's confidence in the relationship.
+      Separate from learner mastery confidence and model probability.
+    """
     __tablename__ = "knowledge_graph_edges"
     __table_args__ = (
         UniqueConstraint("source_node_id", "target_node_id", "relationship_type", name="uq_kg_edge"),
     )
 
-    source_node_id = Column(UUID(as_uuid=True), ForeignKey("knowledge_graph_nodes.id", ondelete="CASCADE"), nullable=False)
-    target_node_id = Column(UUID(as_uuid=True), ForeignKey("knowledge_graph_nodes.id", ondelete="CASCADE"), nullable=False)
-    relationship_type = Column(String(50), nullable=False)  # prerequisite_of|part_of|related_to|follows
-    weight = Column(Float, default=1.0)
-    attributes = Column(JSON, default=dict)
+    source_node_id = Column(
+        UUID(as_uuid=True),
+        ForeignKey("knowledge_graph_nodes.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    target_node_id = Column(
+        UUID(as_uuid=True),
+        ForeignKey("knowledge_graph_nodes.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    relationship_type = Column(String(50), nullable=False, index=True)
+    # Engineering weight parameter — NOT a causal coefficient
+    weight = Column(Float, default=1.0, nullable=False)
+    # Curator confidence in this relationship [0.0, 1.0]
+    # Separate from learner mastery confidence and model_probability
+    confidence = Column(Float, default=1.0, nullable=False)
+    # Required mastery threshold for prerequisite-type edges [0.0, 1.0]
+    required_mastery = Column(Float, default=0.60, nullable=True)
+    # Provenance fields — all edges must have source_type
+    source_type = Column(String(50), nullable=False, default="SYSTEM_SEED")  # ProvenanceSource
+    source_name = Column(String(255), nullable=True)    # e.g. "CS101 Syllabus"
+    source_reference = Column(String(500), nullable=True)  # URL or citation
+    created_by_user_id = Column(
+        UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    attributes = Column(JSON, default=dict)  # extensible metadata
 
-    source_node = relationship("KnowledgeGraphNode", foreign_keys=[source_node_id], back_populates="outgoing_edges")
-    target_node = relationship("KnowledgeGraphNode", foreign_keys=[target_node_id], back_populates="incoming_edges")
+    source_node = relationship(
+        "KnowledgeGraphNode",
+        foreign_keys=[source_node_id],
+        back_populates="outgoing_edges",
+    )
+    target_node = relationship(
+        "KnowledgeGraphNode",
+        foreign_keys=[target_node_id],
+        back_populates="incoming_edges",
+    )
 
 
 # ─── ML & Explainability ─────────────────────────────────────────────────────
@@ -650,3 +724,96 @@ class Feedback(Base, UUIDMixin, TimestampMixin):
     comment = Column(Text, nullable=True)
 
     student = relationship("Student", back_populates="feedback_given")
+
+# ─── Research & Pilot Framework (Phase 13) ───────────────────────────────────
+
+class ResearchConsent(Base, UUIDMixin, TimestampMixin):
+    """Tracks explicit research consent for a user."""
+    __tablename__ = "research_consents"
+
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    consent_version = Column(String(50), nullable=False)
+    status = Column(String(50), default="CONSENT_GRANTED", nullable=False) # CONSENT_GRANTED, CONSENT_WITHDRAWN
+    purpose = Column(String(255), nullable=True)
+    consented_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    withdrawn_at = Column(DateTime(timezone=True), nullable=True)
+
+class ResearchParticipant(Base, UUIDMixin, TimestampMixin):
+    """Maps a real student ID to a pseudonymous participant identifier for research exports."""
+    __tablename__ = "research_participants"
+
+    student_id = Column(UUID(as_uuid=True), ForeignKey("students.id", ondelete="CASCADE"), nullable=False, unique=True)
+    participant_id = Column(String(100), unique=True, nullable=False, index=True) # Pseudonymous ID
+    status = Column(String(50), default="ACTIVE") # ACTIVE, WITHDRAWN
+
+class ResearchStudyAssignment(Base, UUIDMixin, TimestampMixin):
+    """Assigns a participant to a specific study and condition (e.g., CONTROL vs ADAPTIVE)."""
+    __tablename__ = "research_study_assignments"
+
+    participant_id = Column(String(100), ForeignKey("research_participants.participant_id", ondelete="CASCADE"), nullable=False, index=True)
+    study_id = Column(String(100), nullable=False)
+    condition = Column(String(100), nullable=False) # e.g., CONTROL, EXPLAINABLE_ADAPTIVE
+    assigned_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    assignment_method = Column(String(100), nullable=True)
+    random_seed = Column(Integer, nullable=True)
+
+class AssessmentOutcome(Base, UUIDMixin, TimestampMixin):
+    """Stores genuine learning outcome measures like Pre-tests, Post-tests, or Retention tests."""
+    __tablename__ = "assessment_outcomes"
+
+    participant_id = Column(String(100), ForeignKey("research_participants.participant_id", ondelete="CASCADE"), nullable=False, index=True)
+    study_id = Column(String(100), nullable=False)
+    topic_id = Column(UUID(as_uuid=True), ForeignKey("topics.id", ondelete="SET NULL"), nullable=True)
+    assessment_type = Column(String(50), nullable=False) # pre_test, post_test, retention
+    assessment_version = Column(String(50), nullable=False)
+    score = Column(Float, nullable=False)
+    completed_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+class Assessment(Base, UUIDMixin, TimestampMixin):
+    """A formal research/educational assessment (e.g., Pre-Test, Post-Test)."""
+    __tablename__ = "assessments"
+
+    title = Column(String(255), nullable=False)
+    version = Column(String(50), nullable=False)
+    subject = Column(String(100), nullable=False)
+    status = Column(String(50), default="DRAFT") # DRAFT, PUBLISHED, ARCHIVED
+    topic_id = Column(UUID(as_uuid=True), ForeignKey("topics.id", ondelete="SET NULL"), nullable=True)
+    
+    questions = relationship("AssessmentQuestion", back_populates="assessment", order_by="AssessmentQuestion.order_index")
+
+class AssessmentQuestion(Base, UUIDMixin, TimestampMixin):
+    """A deterministic question belonging to a specific assessment version."""
+    __tablename__ = "assessment_questions"
+
+    assessment_id = Column(UUID(as_uuid=True), ForeignKey("assessments.id", ondelete="CASCADE"), nullable=False)
+    question_text = Column(Text, nullable=False)
+    question_type = Column(String(50), default="multiple_choice")
+    options = Column(JSON, nullable=True) # e.g. ["A", "B", "C", "D"]
+    correct_answer = Column(String(255), nullable=False)
+    difficulty = Column(String(20), default="intermediate")
+    points = Column(Integer, default=1)
+    order_index = Column(Integer, default=0)
+
+    assessment = relationship("Assessment", back_populates="questions")
+
+class ResearchStudy(Base, UUIDMixin, TimestampMixin):
+    """Configuration for a specific research pilot/study."""
+    __tablename__ = "research_studies"
+
+    name = Column(String(255), nullable=False)
+    protocol_version = Column(String(50), nullable=False)
+    status = Column(String(50), default="DRAFT") # DRAFT, READY, ACTIVE, PAUSED, COMPLETED, CLOSED
+    start_date = Column(DateTime(timezone=True), nullable=True)
+    end_date = Column(DateTime(timezone=True), nullable=True)
+    conditions = Column(JSON, nullable=True) # e.g., ["CONTROL", "ADAPTIVE"]
+    assessment_versions = Column(JSON, nullable=True) # mapped assessments
+
+class PilotIncident(Base, UUIDMixin, TimestampMixin):
+    """Tracks research/pilot incidents such as outages, LLM failures, data issues."""
+    __tablename__ = "pilot_incidents"
+
+    severity = Column(String(50), default="LOW") # LOW, MEDIUM, HIGH, CRITICAL
+    component = Column(String(100), nullable=False)
+    description = Column(Text, nullable=False)
+    resolution = Column(Text, nullable=True)
+    status = Column(String(50), default="OPEN") # OPEN, INVESTIGATING, RESOLVED

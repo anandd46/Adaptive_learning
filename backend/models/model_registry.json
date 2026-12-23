@@ -1,0 +1,284 @@
+[
+  {
+    "task": "mastery_classification",
+    "model_name": "logistic_regression",
+    "model_version": "20261112_062809",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\mastery_classification\\logistic_regression\\v20261112_062809",
+    "n_features": 15,
+    "saved_at": "2026-11-12T06:28:09.075704+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 0.2,
+      "f1_score": 0.1,
+      "roc_auc": null
+    },
+    "deprecated": true,
+    "status": "DEPRECATED_LEAKY",
+    "deprecation_reason": "TARGET_LEAKAGE: 'mastery_level_encoded' (direct encoding of target label) was included as a training feature. Model accuracy is artificially inflated. Superseded by v2_noleak which removes all leaky features.",
+    "superseded_by": "20261112_150519_v2_noleak"
+  },
+  {
+    "task": "mastery_classification",
+    "model_name": "random_forest",
+    "model_version": "20261112_062809",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\mastery_classification\\random_forest\\v20261112_062809",
+    "n_features": 15,
+    "saved_at": "2026-11-12T06:28:09.112611+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 0.6,
+      "f1_score": 0.5800000000000001,
+      "roc_auc": null
+    },
+    "deprecated": true,
+    "status": "DEPRECATED_LEAKY",
+    "deprecation_reason": "TARGET_LEAKAGE: 'mastery_level_encoded' (direct encoding of target label) was included as a training feature. Model accuracy is artificially inflated. Superseded by v2_noleak which removes all leaky features.",
+    "superseded_by": "20261112_150519_v2_noleak"
+  },
+  {
+    "task": "mastery_classification",
+    "model_name": "xgboost",
+    "model_version": "20261112_062809",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\mastery_classification\\xgboost\\v20261112_062809",
+    "n_features": 15,
+    "saved_at": "2026-11-12T06:28:09.131933+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 0.2,
+      "f1_score": 0.06666666666666667,
+      "roc_auc": null
+    },
+    "deprecated": true,
+    "status": "DEPRECATED_LEAKY",
+    "deprecation_reason": "TARGET_LEAKAGE: 'mastery_level_encoded' (direct encoding of target label) was included as a training feature. Model accuracy is artificially inflated. Superseded by v2_noleak which removes all leaky features.",
+    "superseded_by": "20261112_150519_v2_noleak"
+  },
+  {
+    "task": "learning_risk",
+    "model_name": "logistic_regression",
+    "model_version": "20261112_062809",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\learning_risk\\logistic_regression\\v20261112_062809",
+    "n_features": 15,
+    "saved_at": "2026-11-12T06:28:09.714886+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": null
+    },
+    "deprecated": true,
+    "status": "DEPRECATED_LEAKY",
+    "deprecation_reason": "TARGET_LEAKAGE: 'mastery_score' and 'overall_mastery' directly derive the target label 'is_at_risk = mastery_score < 0.35', creating a perfect circular dependency. Superseded by v2_noleak which removes all leaky features.",
+    "superseded_by": "20261112_150519_v2_noleak"
+  },
+  {
+    "task": "learning_risk",
+    "model_name": "random_forest",
+    "model_version": "20261112_062809",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\learning_risk\\random_forest\\v20261112_062809",
+    "n_features": 15,
+    "saved_at": "2026-11-12T06:28:09.765194+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": null
+    },
+    "deprecated": true,
+    "status": "DEPRECATED_LEAKY",
+    "deprecation_reason": "TARGET_LEAKAGE: 'mastery_score' and 'overall_mastery' directly derive the target label 'is_at_risk = mastery_score < 0.35', creating a perfect circular dependency. Superseded by v2_noleak which removes all leaky features.",
+    "superseded_by": "20261112_150519_v2_noleak"
+  },
+  {
+    "task": "learning_risk",
+    "model_name": "xgboost",
+    "model_version": "20261112_062809",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\learning_risk\\xgboost\\v20261112_062809",
+    "n_features": 15,
+    "saved_at": "2026-11-12T06:28:09.779935+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": null
+    },
+    "deprecated": true,
+    "status": "DEPRECATED_LEAKY",
+    "deprecation_reason": "TARGET_LEAKAGE: 'mastery_score' and 'overall_mastery' directly derive the target label 'is_at_risk = mastery_score < 0.35', creating a perfect circular dependency. Superseded by v2_noleak which removes all leaky features.",
+    "superseded_by": "20261112_150519_v2_noleak"
+  },
+  {
+    "task": "mastery_classification",
+    "model_name": "logistic_regression",
+    "model_version": "20261112_150519_v2_noleak",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\mastery_classification\\logistic_regression\\v20261112_150519_v2_noleak",
+    "n_features": 14,
+    "saved_at": "2026-11-12T15:05:20.173708+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 0.2,
+      "f1_score": 0.1,
+      "roc_auc": null
+    },
+    "deprecated": false,
+    "status": "ACTIVE",
+    "study_design": "cross_sectional_classification",
+    "data_note": "SYNTHETIC/DEMO \u2014 N=20, statistically insufficient for research claims"
+  },
+  {
+    "task": "mastery_classification",
+    "model_name": "random_forest",
+    "model_version": "20261112_150519_v2_noleak",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\mastery_classification\\random_forest\\v20261112_150519_v2_noleak",
+    "n_features": 14,
+    "saved_at": "2026-11-12T15:05:20.851697+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 0.6,
+      "f1_score": 0.5800000000000001,
+      "roc_auc": null
+    },
+    "deprecated": false,
+    "status": "ACTIVE",
+    "study_design": "cross_sectional_classification",
+    "data_note": "SYNTHETIC/DEMO \u2014 N=20, statistically insufficient for research claims"
+  },
+  {
+    "task": "mastery_classification",
+    "model_name": "xgboost",
+    "model_version": "20261112_150519_v2_noleak",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\mastery_classification\\xgboost\\v20261112_150519_v2_noleak",
+    "n_features": 14,
+    "saved_at": "2026-11-12T15:05:21.471242+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 0.2,
+      "f1_score": 0.06666666666666667,
+      "roc_auc": null
+    },
+    "deprecated": false,
+    "status": "ACTIVE",
+    "study_design": "cross_sectional_classification",
+    "data_note": "SYNTHETIC/DEMO \u2014 N=20, statistically insufficient for research claims"
+  },
+  {
+    "task": "learning_risk",
+    "model_name": "logistic_regression",
+    "model_version": "20261112_150519_v2_noleak",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\learning_risk\\logistic_regression\\v20261112_150519_v2_noleak",
+    "n_features": 12,
+    "saved_at": "2026-11-12T15:05:21.964880+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 0.0,
+      "f1_score": 0.0,
+      "roc_auc": null
+    },
+    "deprecated": false,
+    "status": "ACTIVE",
+    "study_design": "cross_sectional_classification",
+    "data_note": "SYNTHETIC/DEMO \u2014 N=20, statistically insufficient for research claims"
+  },
+  {
+    "task": "learning_risk",
+    "model_name": "random_forest",
+    "model_version": "20261112_150519_v2_noleak",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\learning_risk\\random_forest\\v20261112_150519_v2_noleak",
+    "n_features": 12,
+    "saved_at": "2026-11-12T15:05:22.783483+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": null
+    },
+    "deprecated": false,
+    "status": "ACTIVE",
+    "study_design": "cross_sectional_classification",
+    "data_note": "SYNTHETIC/DEMO \u2014 N=20, statistically insufficient for research claims"
+  },
+  {
+    "task": "learning_risk",
+    "model_name": "xgboost",
+    "model_version": "20261112_150519_v2_noleak",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\learning_risk\\xgboost\\v20261112_150519_v2_noleak",
+    "n_features": 12,
+    "saved_at": "2026-11-12T15:05:23.185617+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 0.0,
+      "f1_score": 0.0,
+      "roc_auc": null
+    },
+    "deprecated": false,
+    "status": "ACTIVE",
+    "study_design": "cross_sectional_classification",
+    "data_note": "SYNTHETIC/DEMO \u2014 N=20, statistically insufficient for research claims"
+  },
+  {
+    "task": "mastery_classification",
+    "model_name": "logistic_regression",
+    "model_version": "20261114_v3_canonical_noleak",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\mastery_classification\\logistic_regression\\v20261114_v3_canonical_noleak",
+    "n_features": 14,
+    "saved_at": "2026-11-14T14:15:18.359401+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 0.2,
+      "f1_score": 0.1,
+      "roc_auc": null
+    }
+  },
+  {
+    "task": "mastery_classification",
+    "model_name": "random_forest",
+    "model_version": "20261114_v3_canonical_noleak",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\mastery_classification\\random_forest\\v20261114_v3_canonical_noleak",
+    "n_features": 14,
+    "saved_at": "2026-11-14T14:15:18.575170+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 0.6,
+      "f1_score": 0.5800000000000001,
+      "roc_auc": null
+    }
+  },
+  {
+    "task": "mastery_classification",
+    "model_name": "xgboost",
+    "model_version": "20261114_v3_canonical_noleak",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\mastery_classification\\xgboost\\v20261114_v3_canonical_noleak",
+    "n_features": 14,
+    "saved_at": "2026-11-14T14:15:18.663980+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 0.2,
+      "f1_score": 0.06666666666666667,
+      "roc_auc": null
+    }
+  },
+  {
+    "task": "learning_risk",
+    "model_name": "logistic_regression",
+    "model_version": "20261114_v3_canonical_noleak",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\learning_risk\\logistic_regression\\v20261114_v3_canonical_noleak",
+    "n_features": 14,
+    "saved_at": "2026-11-14T14:15:19.699155+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": null
+    }
+  },
+  {
+    "task": "learning_risk",
+    "model_name": "random_forest",
+    "model_version": "20261114_v3_canonical_noleak",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\learning_risk\\random_forest\\v20261114_v3_canonical_noleak",
+    "n_features": 14,
+    "saved_at": "2026-11-14T14:15:19.915777+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": null
+    }
+  },
+  {
+    "task": "learning_risk",
+    "model_name": "xgboost",
+    "model_version": "20261114_v3_canonical_noleak",
+    "model_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\backend\\models\\learning_risk\\xgboost\\v20261114_v3_canonical_noleak",
+    "n_features": 14,
+    "saved_at": "2026-11-14T14:15:20.032159+00:00",
+    "eval_metrics_summary": {
+      "accuracy": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": null
+    }
+  }
+]

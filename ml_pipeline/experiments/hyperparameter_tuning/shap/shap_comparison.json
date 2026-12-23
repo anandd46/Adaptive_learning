@@ -1,0 +1,238 @@
+{
+  "tuned_global_shap_importance": [
+    [
+      "train_question_pass_rate",
+      0.66418
+    ],
+    [
+      "previous_accuracy",
+      0.21535
+    ],
+    [
+      "same_part_prior_accuracy",
+      0.17208
+    ],
+    [
+      "rt_vs_item_avg",
+      0.14868
+    ],
+    [
+      "train_bundle_pass_rate",
+      0.1362
+    ],
+    [
+      "question_attempt_number",
+      0.10345
+    ],
+    [
+      "rt_diff_from_recent",
+      0.08134
+    ],
+    [
+      "total_attempts",
+      0.05706
+    ],
+    [
+      "recent_accuracy",
+      0.05591
+    ],
+    [
+      "rt_ratio",
+      0.0433
+    ],
+    [
+      "train_part_pass_rate",
+      0.03992
+    ],
+    [
+      "inter_attempt_gap_seconds",
+      0.03985
+    ],
+    [
+      "train_question_avg_rt",
+      0.03715
+    ],
+    [
+      "toeic_part",
+      0.03494
+    ],
+    [
+      "elapsed_time",
+      0.0337
+    ],
+    [
+      "session_question_index",
+      0.03345
+    ],
+    [
+      "consecutive_wrong",
+      0.03237
+    ],
+    [
+      "average_response_time",
+      0.03195
+    ],
+    [
+      "same_part_prior_attempts",
+      0.0304
+    ],
+    [
+      "bundle_size",
+      0.0219
+    ],
+    [
+      "rolling_recent_response_time",
+      0.01725
+    ],
+    [
+      "accuracy_trend",
+      0.01247
+    ],
+    [
+      "log_elapsed_time",
+      0.01112
+    ],
+    [
+      "tag_count",
+      0.00897
+    ]
+  ],
+  "baseline_global_shap_importance": [
+    [
+      "elapsed_time",
+      0.268173
+    ],
+    [
+      "previous_accuracy",
+      0.258157
+    ],
+    [
+      "recent_accuracy",
+      0.164313
+    ],
+    [
+      "total_attempts",
+      0.076033
+    ],
+    [
+      "session_question_index",
+      0.06982
+    ],
+    [
+      "rolling_recent_response_time",
+      0.068864
+    ],
+    [
+      "consecutive_wrong",
+      0.065195
+    ],
+    [
+      "inter_attempt_gap_seconds",
+      0.055201
+    ],
+    [
+      "average_response_time",
+      0.052678
+    ],
+    [
+      "question_attempt_number",
+      0.048692
+    ]
+  ],
+  "local_explanations": [
+    {
+      "case": "Representative Correct Prediction",
+      "predicted_prob": 0.9834,
+      "true_label": 1,
+      "top_features": [
+        {
+          "feature": "train_question_pass_rate",
+          "value": 0.8661,
+          "shap_value": 1.63086
+        },
+        {
+          "feature": "previous_accuracy",
+          "value": 0.7948,
+          "shap_value": 0.69252
+        },
+        {
+          "feature": "train_bundle_pass_rate",
+          "value": 0.8661,
+          "shap_value": 0.33854
+        },
+        {
+          "feature": "same_part_prior_attempts",
+          "value": 3286.0,
+          "shap_value": 0.33312
+        },
+        {
+          "feature": "same_part_prior_accuracy",
+          "value": 0.7572,
+          "shap_value": 0.2581
+        },
+        {
+          "feature": "rt_vs_item_avg",
+          "value": 0.0815,
+          "shap_value": 0.2066
+        },
+        {
+          "feature": "total_attempts",
+          "value": 5527.0,
+          "shap_value": 0.17342
+        },
+        {
+          "feature": "recent_accuracy",
+          "value": 0.9,
+          "shap_value": 0.12504
+        }
+      ]
+    },
+    {
+      "case": "Representative Incorrect Risk Prediction",
+      "predicted_prob": 0.0596,
+      "true_label": 0,
+      "top_features": [
+        {
+          "feature": "train_question_pass_rate",
+          "value": 0.1554,
+          "shap_value": -1.24128
+        },
+        {
+          "feature": "previous_accuracy",
+          "value": 0.1509,
+          "shap_value": -0.47733
+        },
+        {
+          "feature": "same_part_prior_accuracy",
+          "value": 0.1509,
+          "shap_value": -0.28922
+        },
+        {
+          "feature": "train_bundle_pass_rate",
+          "value": 0.4719,
+          "shap_value": -0.20507
+        },
+        {
+          "feature": "recent_accuracy",
+          "value": 0.0,
+          "shap_value": -0.13342
+        },
+        {
+          "feature": "rt_vs_item_avg",
+          "value": 0.039,
+          "shap_value": -0.13067
+        },
+        {
+          "feature": "question_attempt_number",
+          "value": 1.0,
+          "shap_value": -0.11625
+        },
+        {
+          "feature": "consecutive_wrong",
+          "value": 12.0,
+          "shap_value": -0.08588
+        }
+      ]
+    }
+  ]
+}

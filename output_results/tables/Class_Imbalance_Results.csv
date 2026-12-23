@@ -1,0 +1,5 @@
+strategy,train_rows,train_pos_rate,val_accuracy,val_balanced_accuracy,val_specificity,val_recall,val_f1,val_roc_auc,val_pr_auc,val_brier,val_ece
+Original_Unweighted,925220,0.6533,0.7225,0.663,0.4644,0.8615,0.8014,0.7672,0.8539,0.182,0.0096
+Balanced_Class_Weight,925220,0.6533,0.6933,0.6973,0.7105,0.684,0.7435,0.7671,0.8539,0.1958,0.1095
+Train_Random_Undersampling,641466,0.5,0.6932,0.6971,0.71,0.6841,0.7435,0.7674,0.854,0.1959,0.1103
+Train_Random_Oversampling,1208974,0.5,0.6938,0.6974,0.7092,0.6856,0.7443,0.7669,0.8538,0.1958,0.1093

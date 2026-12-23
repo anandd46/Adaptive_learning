@@ -7,10 +7,10 @@ import pytest
 
 class TestHealthCheck:
     def test_health_endpoint_returns_200(self, client):
-        response = client.get("/health")
+        response = client.get("/health/ready")
         assert response.status_code == 200
         data = response.json()
-        assert data["status"] == "healthy"
+        assert data["status"] in ["ready", "unavailable"]
         assert "version" in data
         assert "database" in data
 

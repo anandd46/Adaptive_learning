@@ -1,0 +1,18 @@
+{
+  "model_version": "tuned_v20261210_154536",
+  "best_protocol_b_family": "xgboost",
+  "best_protocol_a_family": "xgboost",
+  "random_seed": 42,
+  "total_duration_sec": 4061.14,
+  "library_versions": {
+    "python": "3.12.10",
+    "sklearn": "1.5.1",
+    "xgboost": "3.4.0",
+    "lightgbm": "4.7.0",
+    "shap": "0.52.0",
+    "scipy": "1.13.1",
+    "pandas": "3.0.5",
+    "numpy": "2.2.6",
+    "joblib": "1.5.3"
+  }
+}

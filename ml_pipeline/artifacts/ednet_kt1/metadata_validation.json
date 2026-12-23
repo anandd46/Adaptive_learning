@@ -1,0 +1,17 @@
+{
+  "checked_at_utc": "2026-12-10T13:45:20.438775+00:00",
+  "project_root": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs",
+  "kt1_dir": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\KT1",
+  "questions_csv_searched": true,
+  "questions_csv_path": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\contents\\questions.csv",
+  "metadata_found": true,
+  "supervised_training_ready": true,
+  "blocker_reason": null,
+  "schema_valid": true,
+  "question_count_in_metadata": 13169,
+  "valid_answer_rows": 13169,
+  "sampled_kt1_questions": 9473,
+  "matched_kt1_questions": 9473,
+  "question_match_rate": 1.0,
+  "provenance": "Validated CSV metadata loaded from E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\contents\\questions.csv"
+}

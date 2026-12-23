@@ -1,0 +1,4 @@
+split,method,brier_score,log_loss,ece,mean_pred,empirical_pos_rate
+Protocol_B_Val_Holdout,uncalibrated,0.19419,0.56846,0.10847,0.5429,0.6513
+Protocol_B_Val_Holdout,platt_sigmoid,0.18073,0.53673,0.00336,0.6495,0.6513
+Protocol_B_Val_Holdout,isotonic,0.18091,0.53717,0.00745,0.6495,0.6513

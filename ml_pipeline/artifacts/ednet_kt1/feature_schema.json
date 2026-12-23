@@ -1,0 +1,26 @@
+{
+  "raw_behavioral_features": [
+    "elapsed_time",
+    "total_attempts",
+    "average_response_time",
+    "rolling_recent_response_time",
+    "inter_attempt_gap_seconds",
+    "question_attempt_number",
+    "session_question_index"
+  ],
+  "supervised_history_features": [
+    "previous_accuracy",
+    "recent_accuracy",
+    "consecutive_wrong"
+  ],
+  "excluded_features": {
+    "user_answer": "Current-interaction submission; reveals student choice before/at label time (leakage).",
+    "correct_answer": "Ground-truth answer key for current item; direct target leakage.",
+    "is_correct": "Target variable itself.",
+    "user_id": "Student identifier; excluded from model inputs to prevent student memorization.",
+    "solving_id": "Session/bundle sequence identifier; excluded to avoid sequence memorization.",
+    "question_id": "High-cardinality item ID; excluded in generalizable tabular baseline.",
+    "timestamp": "Raw epoch timestamp; excluded to prevent calendar-time leakage."
+  },
+  "supervised_target": "is_correct (BLOCKED: questions.csv unavailable)"
+}

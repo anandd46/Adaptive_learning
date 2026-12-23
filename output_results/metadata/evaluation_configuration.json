@@ -1,0 +1,26 @@
+{
+  "positive_class": {
+    "label": 1,
+    "name": "Correct"
+  },
+  "negative_class": {
+    "label": 0,
+    "name": "Incorrect"
+  },
+  "random_seed": 42,
+  "baseline_feature_count": 10,
+  "tuned_feature_count": 24,
+  "selected_ablation_experiment": "Exp_F_Combined_All",
+  "calibration_method": "platt_sigmoid",
+  "selected_thresholds": {
+    "baseline_default": 0.5,
+    "protocol_a_platt_balanced": 0.64,
+    "protocol_b_platt_balanced": 0.63,
+    "protocol_b_platt_f1_optimal": 0.39
+  },
+  "notes": [
+    "All 10 baseline .pkl artifacts + best_tuned_ednet_model.pkl (raw & Platt) were loaded and evaluated directly on held-out parquet test splits.",
+    "7 remaining HPO-tuned configs without standalone .pkl files (Protocol A tuned LR/RF/XGB/LGBM/Platt and Protocol B tuned LR/RF/LGBM) have exact held-out test metrics and integer confusion matrices preserved from ml_pipeline/experiments/hyperparameter_tuning/models/test_metrics.json.",
+    "Train metrics in evaluation_metrics.json and test_metrics.json were computed on a deterministic 100,000-row subsample; validation and test metrics were computed on 100% of validation and held-out test records."
+  ]
+}

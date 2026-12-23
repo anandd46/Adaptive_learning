@@ -1,0 +1,95 @@
+{
+  "project_name": "Explainable AI-Powered Adaptive Learning Platform Using Learning Analytics and Large Language Models",
+  "developer": "Anand D",
+  "dataset": {
+    "name": "EdNet-KT1",
+    "kt1_dir": "KT1",
+    "contents_dir": "contents",
+    "questions_csv_path": "contents/questions.csv",
+    "expected_columns": [
+      "timestamp",
+      "solving_id",
+      "question_id",
+      "user_answer",
+      "elapsed_time"
+    ],
+    "timestamp_unit": "milliseconds",
+    "elapsed_time_unit": "milliseconds"
+  },
+  "preprocessing": {
+    "recent_accuracy_window": 10,
+    "recent_rt_window": 10,
+    "min_interactions_per_student": 5,
+    "max_elapsed_time_ms": 3600000,
+    "split_strategy": "global_chronological",
+    "train_ratio": 0.8,
+    "val_ratio": 0.1,
+    "test_ratio": 0.1,
+    "student_wise_split": {
+      "enabled": true,
+      "train_ratio": 0.8,
+      "val_ratio": 0.1,
+      "test_ratio": 0.1
+    }
+  },
+  "training": {
+    "random_seed": 42,
+    "target_column": "is_correct",
+    "raw_behavioral_features": [
+      "elapsed_time",
+      "total_attempts",
+      "average_response_time",
+      "rolling_recent_response_time",
+      "inter_attempt_gap_seconds",
+      "question_attempt_number",
+      "session_question_index"
+    ],
+    "supervised_history_features": [
+      "previous_accuracy",
+      "recent_accuracy",
+      "consecutive_wrong"
+    ],
+    "feature_columns": [
+      "elapsed_time",
+      "total_attempts",
+      "previous_accuracy",
+      "recent_accuracy",
+      "average_response_time",
+      "consecutive_wrong",
+      "question_attempt_number",
+      "rolling_recent_response_time",
+      "inter_attempt_gap_seconds",
+      "session_question_index"
+    ],
+    "optional_metadata_features": [
+      "question_tag_encoded"
+    ],
+    "excluded_leaky_features": [
+      "user_answer",
+      "correct_answer",
+      "is_correct"
+    ],
+    "excluded_identity_features": [
+      "user_id",
+      "solving_id",
+      "question_id",
+      "timestamp"
+    ]
+  },
+  "behavioral_analysis": {
+    "sample_students": 10000,
+    "min_interactions_for_clustering": 5,
+    "kmeans_k_range": [2, 3, 4, 5, 6],
+    "isolation_forest_contamination": 0.05,
+    "random_seed": 42
+  },
+  "outputs": {
+    "processed_dir": "ml_pipeline/data/processed",
+    "splits_dir": "ml_pipeline/data/splits",
+    "models_dir": "ml_pipeline/models",
+    "artifacts_dir": "ml_pipeline/artifacts/ednet_kt1",
+    "results_dir": "ml_pipeline/results",
+    "figures_dir": "ml_pipeline/results/figures",
+    "reports_dir": "ml_pipeline/reports"
+  }
+}

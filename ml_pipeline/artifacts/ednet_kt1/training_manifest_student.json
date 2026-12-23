@@ -1,0 +1,84 @@
+{
+  "model_version": "20261210_140734",
+  "split_tag": "student",
+  "feature_columns": [
+    "elapsed_time",
+    "total_attempts",
+    "previous_accuracy",
+    "recent_accuracy",
+    "average_response_time",
+    "consecutive_wrong",
+    "question_attempt_number",
+    "rolling_recent_response_time",
+    "inter_attempt_gap_seconds",
+    "session_question_index"
+  ],
+  "target_column": "is_correct",
+  "n_train": 925220,
+  "n_val": 104727,
+  "train_pos_rate": 0.6533,
+  "random_seed": 42,
+  "models": {
+    "dummy_baseline": {
+      "artifact_path": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\student_dummy_baseline_v20261210_140734.pkl",
+      "hyperparameters": {
+        "strategy": "most_frequent"
+      },
+      "train_duration_sec": 0.0788,
+      "model_size_bytes": 1425
+    },
+    "logistic_regression": {
+      "artifact_path": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\student_logistic_regression_v20261210_140734.pkl",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "train_duration_sec": 2.1142,
+      "model_size_bytes": 2477
+    },
+    "random_forest": {
+      "artifact_path": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\student_random_forest_v20261210_140734.pkl",
+      "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 16,
+        "min_samples_split": 20,
+        "min_samples_leaf": 10,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "train_duration_sec": 59.8125,
+      "model_size_bytes": 162195858
+    },
+    "xgboost": {
+      "artifact_path": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\student_xgboost_v20261210_140734.pkl",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "scale_pos_weight": 0.5306,
+        "tree_method": "hist",
+        "random_state": 42
+      },
+      "train_duration_sec": 11.2107,
+      "model_size_bytes": 973566
+    },
+    "lightgbm": {
+      "artifact_path": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\student_lightgbm_v20261210_140734.pkl",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": -1,
+        "learning_rate": 0.1,
+        "num_leaves": 31,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "train_duration_sec": 4.6151,
+      "model_size_bytes": 701000
+    }
+  }
+}

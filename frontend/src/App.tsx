@@ -8,9 +8,17 @@ import RegisterPage from '@/pages/auth/RegisterPage'
 
 // Student pages
 import DashboardPage from '@/pages/dashboard/DashboardPage'
+import KnowledgeGraphPage from '@/pages/dashboard/KnowledgeGraphPage'
+import LearningPathPage from '@/pages/dashboard/LearningPathPage'
+import StudyPlanPage from '@/pages/dashboard/StudyPlanPage'
+import TutorPage from '@/pages/tutor/TutorPage'
+import AnalyticsPage from '@/pages/analytics/AnalyticsPage'
+import CoursesPage from '@/pages/courses/CoursesPage'
 
 // Teacher pages
 import TeacherDashboardPage from '@/pages/teacher/TeacherDashboardPage'
+import TeacherStudentProfile from '@/pages/teacher/TeacherStudentProfile'
+import TeacherStudentsPage from '@/pages/teacher/TeacherStudentsPage'
 
 // Layout
 import AppLayout from '@/components/ui/AppLayout'
@@ -49,7 +57,12 @@ export default function App() {
         }>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="dashboard" element={<DashboardPage />} />
-          {/* Additional routes will be added in Phase 10 */}
+          <Route path="courses" element={<CoursesPage />} />
+          <Route path="knowledge-graph" element={<KnowledgeGraphPage />} />
+          <Route path="learning-path" element={<LearningPathPage />} />
+          <Route path="tutor" element={<TutorPage />} />
+          <Route path="study-plan" element={<StudyPlanPage />} />
+          <Route path="analytics" element={<AnalyticsPage />} />
         </Route>
 
         {/* Teacher Routes */}
@@ -58,7 +71,10 @@ export default function App() {
             <AppLayout isTeacher />
           </ProtectedRoute>
         }>
+          <Route index element={<Navigate to="/teacher/dashboard" replace />} />
           <Route path="dashboard" element={<TeacherDashboardPage />} />
+          <Route path="students" element={<TeacherStudentsPage />} />
+          <Route path="students/:id" element={<TeacherStudentProfile />} />
         </Route>
 
         {/* Fallback */}

@@ -1,0 +1,29 @@
+{
+  "experiment": "Exp_F_Combined_All",
+  "feature_columns": [
+    "elapsed_time",
+    "log_elapsed_time",
+    "total_attempts",
+    "previous_accuracy",
+    "recent_accuracy",
+    "accuracy_trend",
+    "same_part_prior_accuracy",
+    "same_part_prior_attempts",
+    "average_response_time",
+    "rolling_recent_response_time",
+    "rt_ratio",
+    "rt_diff_from_recent",
+    "inter_attempt_gap_seconds",
+    "consecutive_wrong",
+    "question_attempt_number",
+    "session_question_index",
+    "toeic_part",
+    "bundle_size",
+    "tag_count",
+    "train_question_pass_rate",
+    "train_bundle_pass_rate",
+    "train_part_pass_rate",
+    "train_question_avg_rt",
+    "rt_vs_item_avg"
+  ]
+}

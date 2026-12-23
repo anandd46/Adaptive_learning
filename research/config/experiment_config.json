@@ -1,0 +1,30 @@
+{
+  "experiment_name": "adaptive_learning_evaluation",
+  "dataset": {
+    "source": "synthetic",
+    "version": "DEMO-v2.0"
+  },
+  "reproducibility": {
+    "seed": 42
+  },
+  "prediction": {
+    "test_size": 0.2,
+    "models": [
+      "logistic_regression",
+      "random_forest"
+    ]
+  },
+  "recommendation": {
+    "top_k": 5,
+    "baselines": [
+      "random",
+      "popularity"
+    ]
+  },
+  "rag": {
+    "top_k": 5
+  },
+  "knowledge_graph": {
+    "max_depth": 5
+  }
+}

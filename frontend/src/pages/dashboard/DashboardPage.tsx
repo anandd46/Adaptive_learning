@@ -1,43 +1,10 @@
 /**
  * Student Dashboard — main hub showing mastery, today's plan,
  * recommendations, and progress.
- * 
- * NOTE: Currently uses placeholder data. Real data flows in Phase 2+.
  */
-import { BarChart3, Target, Brain, Calendar, TrendingUp, Star, AlertTriangle, BookOpen } from 'lucide-react'
+import { BarChart3, Target, Brain, Calendar, TrendingUp, Star, AlertTriangle, BookOpen, Loader2 } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
-
-// ─── Placeholder Data (Phase 2 will replace with real API) ───────────────────
-const DEMO_MASTERY = [
-  { topic: 'Variables', mastery: 0.92, level: 'mastered' },
-  { topic: 'Functions', mastery: 0.74, level: 'advanced' },
-  { topic: 'Recursion', mastery: 0.38, level: 'beginner' },
-  { topic: 'OOP', mastery: 0.65, level: 'intermediate' },
-  { topic: 'Data Structures', mastery: 0.21, level: 'beginner' },
-]
-
-const DEMO_RECOMMENDATIONS = [
-  {
-    topic: 'Recursion Basics',
-    reason: 'Recent quiz accuracy: 38%. Repeated mistakes in base cases.',
-    confidence: 91,
-    priority: 1,
-    difficulty: 'Beginner',
-  },
-  {
-    topic: 'Stack & Queues',
-    reason: 'Low mastery (21%). Required for upcoming topics.',
-    confidence: 84,
-    priority: 2,
-    difficulty: 'Beginner',
-  },
-]
-
-const DEMO_PLAN = [
-  { activity: 'Recursion — Base Cases', duration: 10, type: 'concept', reason: 'Mastery: 38%' },
-  { activity: 'Recursion — Practice Problems', duration: 10, type: 'practice', reason: 'Recent accuracy: 38%' },
-  { activity: 'Recursion Quiz', duration: 10, type: 'quiz', reason: 'Verify improvement' },
-]
+import { useMastery, useKnowledgeGaps, useStudyPlan, useRecommendations } from '@/hooks/useStudent'
 
 // ─── Utility helpers ──────────────────────────────────────────────────────────
 function getMasteryColor(mastery: number): string {
@@ -53,7 +20,7 @@ function getMasteryTextColor(mastery: number): string {
 }
 
 function getActivityIcon(type: string) {
-  switch (type) {
+  switch (type.toLowerCase()) {
     case 'concept': return '📖'
     case 'practice': return '✏️'
     case 'quiz': return '🎯'
@@ -62,7 +29,7 @@ function getActivityIcon(type: string) {
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
-function StatCard({ icon, label, value, sub }: { icon: React.ReactNode; label: string; value: string; sub?: string }) {
+function StatCard({ icon, label, value, sub }: { icon: React.ReactNode; label: string; value: string | React.ReactNode; sub?: string }) {
   return (
     <div className="card flex items-center gap-4">
       <div className="w-12 h-12 rounded-xl bg-primary-500/20 flex items-center justify-center text-primary-400 shrink-0">
@@ -70,7 +37,7 @@ function StatCard({ icon, label, value, sub }: { icon: React.ReactNode; label: s
       </div>
       <div>
         <p className="text-xs text-slate-400 mb-0.5">{label}</p>
-        <p className="text-xl font-bold text-slate-100">{value}</p>
+        <div className="text-xl font-bold text-slate-100">{value}</div>
         {sub && <p className="text-xs text-slate-500 mt-0.5">{sub}</p>}
       </div>
     </div>
@@ -79,8 +46,18 @@ function StatCard({ icon, label, value, sub }: { icon: React.ReactNode; label: s
 
 // ─── Main Dashboard ───────────────────────────────────────────────────────────
 export default function DashboardPage() {
-  const { user } = useAuthStore()
-  const overallMastery = DEMO_MASTERY.reduce((sum, t) => sum + t.mastery, 0) / DEMO_MASTERY.length
+  useAuthStore()
+  
+  const { data: masteryData, isLoading: isLoadingMastery } = useMastery()
+  const { data: gapsData, isLoading: isLoadingGaps } = useKnowledgeGaps()
+  const { data: recommendationsData, isLoading: isLoadingRecs } = useRecommendations()
+  const { data: planData, isLoading: isLoadingPlan } = useStudyPlan()
+
+  const overallMastery = masteryData?.length 
+    ? masteryData.reduce((sum, t) => sum + t.mastery_score, 0) / masteryData.length 
+    : 0
+
+  const activeGaps = gapsData?.filter(g => g.is_active) || []
 
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6 animate-fade-in">
@@ -93,9 +70,6 @@ export default function DashboardPage() {
           <p className="text-slate-400 mt-1">
             Here's your personalized learning overview.
           </p>
-          <div className="mt-2">
-            <span className="badge badge-warning text-xs">⚠️ DEMO DATA — Synthetic</span>
-          </div>
         </div>
         <div className="text-right">
           <p className="text-xs text-slate-500">Today</p>
@@ -108,26 +82,26 @@ export default function DashboardPage() {
         <StatCard
           icon={<BarChart3 size={22} />}
           label="Overall Mastery"
-          value={`${Math.round(overallMastery * 100)}%`}
-          sub="Across 5 topics"
+          value={isLoadingMastery ? <Loader2 className="animate-spin w-5 h-5 text-slate-400" /> : `${Math.round(overallMastery * 100)}%`}
+          sub={masteryData ? `Across ${masteryData.length} topics` : 'No data'}
         />
         <StatCard
           icon={<AlertTriangle size={22} />}
-          label="Knowledge Gaps"
-          value="2"
-          sub="High priority"
+          label="Active Gaps"
+          value={isLoadingGaps ? <Loader2 className="animate-spin w-5 h-5 text-slate-400" /> : activeGaps.length.toString()}
+          sub={activeGaps.length > 0 ? "Needs attention" : "All good"}
         />
         <StatCard
           icon={<TrendingUp size={22} />}
-          label="Learning Streak"
-          value="5 days"
-          sub="Keep it up!"
+          label="Recommendations"
+          value={isLoadingRecs ? <Loader2 className="animate-spin w-5 h-5 text-slate-400" /> : (recommendationsData?.length || 0).toString()}
+          sub="Ready to learn"
         />
         <StatCard
           icon={<Star size={22} />}
-          label="Quiz Score (avg)"
-          value="72%"
-          sub="Last 7 days"
+          label="Tasks Today"
+          value={isLoadingPlan ? <Loader2 className="animate-spin w-5 h-5 text-slate-400" /> : (planData?.items?.length || 0).toString()}
+          sub="In your study plan"
         />
       </div>
 
@@ -142,22 +116,28 @@ export default function DashboardPage() {
             <BookOpen size={20} className="text-slate-500" />
           </div>
           <div className="space-y-3">
-            {DEMO_MASTERY.map(({ topic, mastery }) => (
-              <div key={topic}>
-                <div className="flex justify-between items-center mb-1">
-                  <span className="text-sm text-slate-300">{topic}</span>
-                  <span className={`text-sm font-semibold ${getMasteryTextColor(mastery)}`}>
-                    {Math.round(mastery * 100)}%
-                  </span>
+            {isLoadingMastery ? (
+              <div className="py-8 flex justify-center"><Loader2 className="animate-spin text-primary-500" /></div>
+            ) : !masteryData || masteryData.length === 0 ? (
+              <div className="py-8 text-center text-slate-500 text-sm">No learning activity available yet.</div>
+            ) : (
+              masteryData.map((topic) => (
+                <div key={topic.topic_id}>
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="text-sm text-slate-300">{topic.topic_title || topic.topic_name}</span>
+                    <span className={`text-sm font-semibold ${getMasteryTextColor(topic.mastery_score)}`}>
+                      {Math.round(topic.mastery_score * 100)}%
+                    </span>
+                  </div>
+                  <div className="progress-bar h-2">
+                    <div
+                      className={`progress-fill h-full ${getMasteryColor(topic.mastery_score)}`}
+                      style={{ width: `${topic.mastery_score * 100}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="progress-bar h-2">
-                  <div
-                    className={`progress-fill h-full ${getMasteryColor(mastery)}`}
-                    style={{ width: `${mastery * 100}%` }}
-                  />
-                </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
 
@@ -166,25 +146,35 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="section-title">Today's Plan</h2>
-              <p className="section-subtitle">30 minutes • 3 activities</p>
+              <p className="section-subtitle">{planData?.items?.length || 0} activities</p>
             </div>
             <Calendar size={20} className="text-slate-500" />
           </div>
           <div className="space-y-3">
-            {DEMO_PLAN.map(({ activity, duration, type, reason }, i) => (
-              <div key={i} className="flex items-start gap-3 p-3 bg-surface-800 rounded-xl">
-                <span className="text-xl">{getActivityIcon(type)}</span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-slate-200 truncate">{activity}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{duration} min • {reason}</p>
+              {isLoadingPlan ? (
+                 <div className="py-8 flex justify-center"><Loader2 className="animate-spin text-primary-500" /></div>
+            ) : !planData || !planData.items?.length ? (
+               <div className="py-8 text-center text-slate-500 text-sm">No study plan generated.</div>
+            ) : (
+              planData.items.map((item) => (
+                <div key={item.id} className="flex items-start gap-3 p-3 bg-surface-800 rounded-xl">
+                  <span className="text-xl">{getActivityIcon(item.activity_type)}</span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium text-slate-200 truncate">
+                      {item.topic_title || item.topic_id?.toString().slice(0,8) || 'Activity'}
+                    </p>
+                    <p className="text-xs text-slate-500 mt-0.5 capitalize">{item.activity_type} • {item.duration_minutes} min</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
-          <button className="btn-primary w-full mt-4 flex items-center justify-center gap-2 text-sm py-2.5">
-            <Target size={16} />
-            Start Learning
-          </button>
+          {planData && planData.items && planData.items.length > 0 && (
+             <button className="btn-primary w-full mt-4 flex items-center justify-center gap-2 text-sm py-2.5">
+               <Target size={16} />
+               Start Learning
+             </button>
+          )}
         </div>
       </div>
 
@@ -198,33 +188,41 @@ export default function DashboardPage() {
           <Brain size={20} className="text-slate-500" />
         </div>
         <div className="grid sm:grid-cols-2 gap-4">
-          {DEMO_RECOMMENDATIONS.map(({ topic, reason, confidence, priority, difficulty }) => (
-            <div key={topic} className="card-hover group">
-              <div className="flex items-start justify-between mb-3">
-                <div>
-                  <span className="badge badge-danger text-xs mb-2">Priority #{priority}</span>
-                  <h3 className="font-semibold text-slate-100">{topic}</h3>
+          {isLoadingRecs ? (
+            <div className="col-span-2 py-12 flex justify-center"><Loader2 className="animate-spin text-primary-500" /></div>
+          ) : !recommendationsData || recommendationsData.length === 0 ? (
+            <div className="col-span-2 card text-center py-12 text-slate-500 text-sm">No recommendations available yet.</div>
+          ) : (
+            recommendationsData.map((rec, index) => (
+              <div key={rec.id} className="card-hover group">
+                <div className="flex items-start justify-between mb-3">
+                  <div>
+                    <span className="badge badge-danger text-xs mb-2">Priority #{index + 1}</span>
+                    <h3 className="font-semibold text-slate-100">
+                      {rec.topic_title || rec.context_snapshot?.topic_title || 'Topic'}
+                    </h3>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xs text-slate-500 mb-1">Score</p>
+                    <p className="text-lg font-bold text-accent-400">{Math.round((rec.score ?? rec.recommendation_score ?? 0) * 100)}%</p>
+                  </div>
                 </div>
-                <div className="text-right">
-                  <p className="text-xs text-slate-500 mb-1">Confidence</p>
-                  <p className="text-lg font-bold text-accent-400">{confidence}%</p>
+
+                {/* WHY recommendation */}
+                <div className="p-3 bg-primary-500/10 rounded-xl border border-primary-500/20 mb-3">
+                  <p className="text-xs font-medium text-primary-300 mb-1">Why recommended?</p>
+                  <p className="text-xs text-slate-400">{rec.context_snapshot?.rationale || `Priority ${rec.priority ?? ''}: Improve your mastery of this topic to unlock advanced concepts.`}</p>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <span className="badge badge-warning text-xs capitalize">{rec.recommendation_type?.replace(/_/g, ' ') || 'recommended'}</span>
+                  <button className="text-xs text-primary-400 hover:text-primary-300 font-medium transition-colors group-hover:underline">
+                    Start → 
+                  </button>
                 </div>
               </div>
-
-              {/* WHY recommendation */}
-              <div className="p-3 bg-primary-500/10 rounded-xl border border-primary-500/20 mb-3">
-                <p className="text-xs font-medium text-primary-300 mb-1">Why recommended?</p>
-                <p className="text-xs text-slate-400">{reason}</p>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <span className="badge badge-warning text-xs">{difficulty}</span>
-                <button className="text-xs text-primary-400 hover:text-primary-300 font-medium transition-colors group-hover:underline">
-                  Start → 
-                </button>
-              </div>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </div>
     </div>

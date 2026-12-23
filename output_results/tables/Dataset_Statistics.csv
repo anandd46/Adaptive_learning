@@ -1,0 +1,13 @@
+scope,metric,value,notes
+Full Corpus (KT1 Raw),Student CSV Files,784309,"100% matched naming u*.csv, 0 empty/corrupt"
+Full Corpus (KT1 Raw),Total Interaction Records,95293926,2.8614 GB on disk
+Full Corpus (KT1 Raw),Unique Questions (KT1),12284,"100% matched to contents/questions.csv (13,169 rows)"
+Full Corpus (KT1 Raw),Date Range (UTC),2017-04-18T02:58:45.665000+00:00 to 2019-12-02T17:01:36.437000+00:00,Epoch ms
+Full Corpus (KT1 Raw),Missing User Answers,27646,"Out of 95,293,926 rows (0.029%)"
+Supervised Cohort (Seed=42),Sampled Students,10000,deterministic_uniform_sample_seed_42
+Supervised Cohort (Seed=42),Raw Sampled Rows,1144377,Dropped 285 invalid + 44 duplicates
+Supervised Cohort (Seed=42),Kept Clean Rows,1144048,0 dropped due to missing metadata
+Supervised Cohort (Seed=42),Class 1 (Correct),746653,65.26%
+Supervised Cohort (Seed=42),Class 0 (Incorrect),397395,34.74%
+Protocol A (Chronological 80/10/10),Train / Val / Test Rows,"915,238 / 114,405 / 114,405",Students: 8630 / 1014 / 946
+Protocol B (Student-Wise 80/10/10),Train / Val / Test Rows,"925,220 / 104,727 / 114,101",Disjoint Students: 8000 / 1000 / 1000

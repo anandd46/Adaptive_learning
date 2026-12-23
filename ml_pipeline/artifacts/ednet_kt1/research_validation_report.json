@@ -1,0 +1,210 @@
+{
+  "calibration_analysis": {
+    "logistic_regression": {
+      "brier_score": 0.2353,
+      "mean_predicted_prob": 0.514,
+      "empirical_pos_rate": 0.6494
+    },
+    "random_forest": {
+      "brier_score": 0.2245,
+      "mean_predicted_prob": 0.5292,
+      "empirical_pos_rate": 0.6494
+    },
+    "xgboost": {
+      "brier_score": 0.2269,
+      "mean_predicted_prob": 0.5191,
+      "empirical_pos_rate": 0.6494
+    },
+    "lightgbm": {
+      "brier_score": 0.2268,
+      "mean_predicted_prob": 0.5198,
+      "empirical_pos_rate": 0.6494
+    }
+  },
+  "learning_curve": [
+    {
+      "fraction": 0.1,
+      "n_train": 92522,
+      "train_roc_auc": 0.7247,
+      "val_roc_auc": 0.6698
+    },
+    {
+      "fraction": 0.2,
+      "n_train": 185044,
+      "train_roc_auc": 0.7022,
+      "val_roc_auc": 0.6718
+    },
+    {
+      "fraction": 0.4,
+      "n_train": 370088,
+      "train_roc_auc": 0.6903,
+      "val_roc_auc": 0.6754
+    },
+    {
+      "fraction": 0.6,
+      "n_train": 555132,
+      "train_roc_auc": 0.6784,
+      "val_roc_auc": 0.6767
+    },
+    {
+      "fraction": 0.8,
+      "n_train": 740176,
+      "train_roc_auc": 0.6784,
+      "val_roc_auc": 0.6772
+    },
+    {
+      "fraction": 1.0,
+      "n_train": 925220,
+      "train_roc_auc": 0.6782,
+      "val_roc_auc": 0.6772
+    }
+  ],
+  "repeated_seed_stability": {
+    "runs": [
+      {
+        "seed": 42,
+        "n_test_rows": 114101,
+        "n_test_students": 1000,
+        "accuracy": 0.6748,
+        "f1_score": 0.7828,
+        "roc_auc": 0.6643,
+        "pr_auc": 0.7712
+      },
+      {
+        "seed": 123,
+        "n_test_rows": 110733,
+        "n_test_students": 1000,
+        "accuracy": 0.6763,
+        "f1_score": 0.7833,
+        "roc_auc": 0.6735,
+        "pr_auc": 0.7807
+      },
+      {
+        "seed": 2024,
+        "n_test_rows": 132861,
+        "n_test_students": 1000,
+        "accuracy": 0.6757,
+        "f1_score": 0.7861,
+        "roc_auc": 0.6685,
+        "pr_auc": 0.7797
+      }
+    ],
+    "roc_auc_mean": 0.6688,
+    "roc_auc_std": 0.0038,
+    "f1_mean": 0.7841,
+    "f1_std": 0.0015,
+    "accuracy_mean": 0.6756,
+    "accuracy_std": 0.0006
+  },
+  "feature_ablation": [
+    {
+      "ablation": "A1_raw_label_free_7",
+      "n_features": 7,
+      "features": [
+        "elapsed_time",
+        "total_attempts",
+        "average_response_time",
+        "rolling_recent_response_time",
+        "inter_attempt_gap_seconds",
+        "question_attempt_number",
+        "session_question_index"
+      ],
+      "test_accuracy": 0.6661,
+      "test_f1": 0.7845,
+      "test_roc_auc": 0.6271,
+      "test_pr_auc": 0.7386
+    },
+    {
+      "ablation": "A2_core_7_historical",
+      "n_features": 7,
+      "features": [
+        "elapsed_time",
+        "total_attempts",
+        "previous_accuracy",
+        "recent_accuracy",
+        "average_response_time",
+        "consecutive_wrong",
+        "question_attempt_number"
+      ],
+      "test_accuracy": 0.6727,
+      "test_f1": 0.7827,
+      "test_roc_auc": 0.6578,
+      "test_pr_auc": 0.7655
+    },
+    {
+      "ablation": "A3_full_10_causal",
+      "n_features": 10,
+      "features": [
+        "elapsed_time",
+        "total_attempts",
+        "previous_accuracy",
+        "recent_accuracy",
+        "average_response_time",
+        "consecutive_wrong",
+        "question_attempt_number",
+        "rolling_recent_response_time",
+        "inter_attempt_gap_seconds",
+        "session_question_index"
+      ],
+      "test_accuracy": 0.6748,
+      "test_f1": 0.7828,
+      "test_roc_auc": 0.6643,
+      "test_pr_auc": 0.7712
+    },
+    {
+      "ablation": "A4_full_10_plus_toeic_part",
+      "n_features": 11,
+      "features": [
+        "elapsed_time",
+        "total_attempts",
+        "previous_accuracy",
+        "recent_accuracy",
+        "average_response_time",
+        "consecutive_wrong",
+        "question_attempt_number",
+        "rolling_recent_response_time",
+        "inter_attempt_gap_seconds",
+        "session_question_index",
+        "toeic_part"
+      ],
+      "test_accuracy": 0.6772,
+      "test_f1": 0.7835,
+      "test_roc_auc": 0.6759,
+      "test_pr_auc": 0.7844
+    }
+  ],
+  "error_analysis_quadrants": {
+    "TP": {
+      "count": 48585,
+      "mean_previous_accuracy": 0.6999,
+      "mean_recent_accuracy": 0.7432,
+      "mean_elapsed_ms": 20215.9,
+      "mean_total_attempts": 2006.5,
+      "mean_consecutive_wrong": 0.303
+    },
+    "TN": {
+      "count": 23283,
+      "mean_previous_accuracy": 0.5362,
+      "mean_recent_accuracy": 0.5022,
+      "mean_elapsed_ms": 30924.8,
+      "mean_total_attempts": 671.4,
+      "mean_consecutive_wrong": 1.203
+    },
+    "FP": {
+      "count": 16719,
+      "mean_previous_accuracy": 0.691,
+      "mean_recent_accuracy": 0.7175,
+      "mean_elapsed_ms": 21844.6,
+      "mean_total_attempts": 1960.7,
+      "mean_consecutive_wrong": 0.356
+    },
+    "FN": {
+      "count": 25514,
+      "mean_previous_accuracy": 0.5697,
+      "mean_recent_accuracy": 0.5464,
+      "mean_elapsed_ms": 31827.3,
+      "mean_total_attempts": 824.7,
+      "mean_consecutive_wrong": 0.941
+    }
+  }
+}

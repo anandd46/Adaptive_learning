@@ -72,20 +72,65 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    # ─── Security Headers Middleware ──────────────────────────
+    @app.middleware("http")
+    async def security_headers_middleware(request, call_next):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["X-XSS-Protection"] = "1; mode=block"
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+        return response
+
+    # ─── Request Correlation Middleware ───────────────────────
+    import uuid
+    import time
+    @app.middleware("http")
+    async def request_correlation_middleware(request, call_next):
+        request_id = request.headers.get("X-Request-ID", str(uuid.uuid4()))
+        start_time = time.time()
+        
+        # We could bind request_id to contextvars here for structured logging
+        response = await call_next(request)
+        
+        process_time_ms = (time.time() - start_time) * 1000
+        response.headers["X-Request-ID"] = request_id
+        response.headers["X-Process-Time-Ms"] = f"{process_time_ms:.2f}"
+        return response
+
     # ─── Exception Handlers ───────────────────────────────────
     register_exception_handlers(app)
 
     # ─── Routes ───────────────────────────────────────────────
     app.include_router(router)
 
-    # ─── Health Check ─────────────────────────────────────────
-    @app.get("/health", response_model=HealthResponse, tags=["System"])
-    def health_check() -> dict:
-        """Health check endpoint — verifies DB connectivity."""
+    # ─── Root & System Endpoints ──────────────────────────────
+    @app.get("/", tags=["System"])
+    def root() -> dict:
+        """Root welcome endpoint with service information and quick links."""
         return {
-            "status": "healthy",
+            "name": settings.app_name,
             "version": settings.app_version,
-            "database": check_db_connection(),
+            "status": "online",
+            "docs": "/docs",
+            "health": "/health/ready",
+            "api_prefix": "/api/v1",
+            "frontend_url": "http://localhost:5173",
+        }
+
+    @app.get("/health/live", tags=["System"])
+    def liveness_check() -> dict:
+        """Liveness check — is the process running?"""
+        return {"status": "alive", "version": settings.app_version}
+
+    @app.get("/health/ready", response_model=HealthResponse, tags=["System"])
+    def readiness_check() -> dict:
+        """Readiness check — are dependencies available?"""
+        db_status = check_db_connection()
+        return {
+            "status": "ready" if db_status else "unavailable",
+            "version": settings.app_version,
+            "database": db_status,
             "environment": settings.app_env,
         }
 

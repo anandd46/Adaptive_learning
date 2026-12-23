@@ -1,0 +1,36 @@
+{
+  "experiment_id": "graph_eval_001",
+  "experiment_name": "Knowledge Graph Structural Evaluation",
+  "dataset": {
+    "source": "synthetic",
+    "version": "DEMO-v2.0",
+    "label": "SYNTHETIC \u2014 NOT FOR RESEARCH CONCLUSIONS"
+  },
+  "seed": 42,
+  "configuration": {
+    "max_depth": 5
+  },
+  "metrics": {
+    "structure": {
+      "node_count": 5,
+      "edge_count": 3,
+      "cycles": 0,
+      "self_loops": 0,
+      "orphan_nodes": 1
+    },
+    "sequence_valid_example": {
+      "sequence_length": 5,
+      "violations": 0,
+      "validity_rate": 1.0
+    },
+    "sequence_invalid_example": {
+      "sequence_length": 5,
+      "violations": 2,
+      "validity_rate": 0.6
+    }
+  },
+  "limitations": [
+    "Graph educational correctness is not evaluated, only mathematical structure."
+  ],
+  "timestamp": "2026-10-06T14:22:06.286077+00:00"
+}

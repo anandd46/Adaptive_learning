@@ -1,0 +1,35 @@
+{
+  "experiment_id": "recommendation_eval_001",
+  "experiment_name": "Adaptive Recommendation Evaluation",
+  "dataset": {
+    "source": "synthetic",
+    "version": "DEMO-v2.0",
+    "label": "SYNTHETIC \u2014 NOT FOR RESEARCH CONCLUSIONS",
+    "test_cases": 100
+  },
+  "seed": 42,
+  "configuration": {
+    "top_k": 5,
+    "baselines": [
+      "random",
+      "popularity"
+    ]
+  },
+  "metrics": {
+    "random_baseline": {
+      "precision@5": 0.096,
+      "recall@5": 0.24,
+      "hit_rate@5": 0.42
+    },
+    "popularity_baseline": {
+      "precision@5": 0.25,
+      "recall@5": 0.625,
+      "hit_rate@5": 1.0
+    }
+  },
+  "limitations": [
+    "Synthetic ground truth used.",
+    "Does not replace real-world A/B testing."
+  ],
+  "timestamp": "2026-10-06T14:22:06.284196+00:00"
+}

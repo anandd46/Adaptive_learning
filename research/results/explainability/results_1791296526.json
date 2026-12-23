@@ -1,0 +1,20 @@
+{
+  "experiment_id": "explainability_eval_001",
+  "experiment_name": "Explainability Faithfulness & Stability",
+  "dataset": {
+    "source": "synthetic",
+    "version": "DEMO-v2.0",
+    "label": "SYNTHETIC \u2014 NOT FOR RESEARCH CONCLUSIONS"
+  },
+  "seed": 42,
+  "configuration": {},
+  "metrics": {
+    "mean_stability_rank_correlation": 1.0,
+    "consistency_with_model_output": 1.0
+  },
+  "limitations": [
+    "Using mock evaluation scores for pipeline validation.",
+    "Does not measure human understandability or trust."
+  ],
+  "timestamp": "2026-10-06T14:22:06.288310+00:00"
+}

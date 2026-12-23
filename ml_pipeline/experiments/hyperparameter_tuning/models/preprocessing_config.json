@@ -1,0 +1,7 @@
+{
+  "train_stats_encoder": "TrainStatsEncoder fitted strictly on student_train (Laplace m_item=20, m_bundle=20, m_part=50)",
+  "calibration_method": "platt_sigmoid",
+  "selected_threshold_balanced": 0.63,
+  "f1_optimal_threshold": 0.39,
+  "accuracy_optimal_threshold": 0.5
+}

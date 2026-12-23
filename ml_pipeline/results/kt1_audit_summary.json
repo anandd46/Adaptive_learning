@@ -1,0 +1,141 @@
+{
+  "audit_completed_at": "2026-12-03T06:37:22.209462+00:00",
+  "duration_seconds": 1890.46,
+  "kt1_directory": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\KT1",
+  "contents_metadata_found": [],
+  "contents_metadata_missing_blocker": true,
+  "total_student_files": 784309,
+  "unique_students": 784309,
+  "student_id_min": 1,
+  "student_id_max": 840473,
+  "non_matching_filenames": [],
+  "zero_byte_files": 0,
+  "empty_files_no_header": 0,
+  "header_only_files": 0,
+  "duplicate_student_files": 0,
+  "total_size_bytes": 3072366053,
+  "total_size_gb": 2.8614,
+  "total_interaction_records": 95293926,
+  "unique_questions": 12284,
+  "unique_solving_ids_global": 33132,
+  "unique_user_solving_pairs": 73615669,
+  "unique_question_tags": "NOT AVAILABLE (questions.csv missing)",
+  "schema_expected": "timestamp,solving_id,question_id,user_answer,elapsed_time",
+  "bad_header_count": 0,
+  "bad_headers_sample": [],
+  "malformed_rows": 0,
+  "duplicate_rows_within_student_files": 4983,
+  "missing_values_by_column": {
+    "timestamp": 0,
+    "solving_id": 0,
+    "question_id": 0,
+    "user_answer": 27646,
+    "elapsed_time": 0
+  },
+  "missing_values_total": 27646,
+  "invalid_answer_records_non_abcd": 0,
+  "user_answer_distribution": {
+    "b": 27044099,
+    "a": 25948414,
+    "c": 24960934,
+    "d": 17312833
+  },
+  "negative_elapsed_time_records": 0,
+  "zero_elapsed_time_records": 258232,
+  "non_numeric_timestamp_records": 0,
+  "non_numeric_elapsed_records": 0,
+  "non_numeric_solving_id_records": 0,
+  "timestamp_units": "Unix epoch milliseconds",
+  "min_timestamp_ms": 1492484325665,
+  "max_timestamp_ms": 1575306096437,
+  "min_timestamp_utc": "2017-04-18T02:58:45.665000+00:00",
+  "max_timestamp_utc": "2019-12-02T17:01:36.437000+00:00",
+  "elapsed_time_units": "Milliseconds",
+  "min_elapsed_ms": 0,
+  "max_elapsed_ms": 285924000,
+  "student_interactions_distribution": {
+    "count": 784309,
+    "min": 1.0,
+    "p10": 4.0,
+    "p25": 7.0,
+    "median": 11.0,
+    "mean": 121.50048769043833,
+    "std": 543.0010278126147,
+    "p75": 39.0,
+    "p90": 193.0,
+    "p95": 517.0,
+    "p99": 2197.0,
+    "max": 40157.0
+  },
+  "question_attempts_distribution": {
+    "count": 12284,
+    "min": 1.0,
+    "p10": 1159.0,
+    "p25": 2698.5,
+    "median": 4945.0,
+    "mean": 7757.564799739498,
+    "std": 12052.582320473048,
+    "p75": 8889.25,
+    "p90": 15808.800000000003,
+    "p95": 22643.950000000004,
+    "p99": 46752.190000000024,
+    "max": 241688.0
+  },
+  "sampled_elapsed_ms_distribution": {
+    "count": 476368,
+    "min": 0.0,
+    "p10": 10000.0,
+    "p25": 16000.0,
+    "median": 21000.0,
+    "mean": 26370.71415166426,
+    "std": 70456.79407762054,
+    "p75": 30000.0,
+    "p90": 46000.0,
+    "p95": 60000.0,
+    "p99": 99250.0,
+    "max": 38826000.0
+  },
+  "top_10_questions": [
+    [
+      "q176",
+      241688
+    ],
+    [
+      "q8074",
+      240540
+    ],
+    [
+      "q8098",
+      239502
+    ],
+    [
+      "q6185",
+      215507
+    ],
+    [
+      "q1279",
+      209663
+    ],
+    [
+      "q6243",
+      207341
+    ],
+    [
+      "q4178",
+      201794
+    ],
+    [
+      "q2069",
+      195679
+    ],
+    [
+      "q2068",
+      195675
+    ],
+    [
+      "q2067",
+      195669
+    ]
+  ],
+  "correct_incorrect_distribution": "BLOCKED \u2014 EdNet Contents (questions.csv) is missing from workspace; correct_answer cannot be determined without fabrication."
+}

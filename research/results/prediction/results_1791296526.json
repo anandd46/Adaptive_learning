@@ -1,0 +1,40 @@
+{
+  "experiment_id": "prediction_eval_001",
+  "experiment_name": "ML Prediction Pipeline Evaluation",
+  "dataset": {
+    "source": "synthetic",
+    "version": "DEMO-v2.0",
+    "label": "SYNTHETIC \u2014 NOT FOR RESEARCH CONCLUSIONS",
+    "samples": 2000,
+    "features": 10
+  },
+  "seed": 42,
+  "configuration": {
+    "test_size": 0.2,
+    "models": [
+      "logistic_regression",
+      "random_forest"
+    ]
+  },
+  "metrics": {
+    "logistic_regression": {
+      "accuracy": 0.9075,
+      "precision": 0.9075917081343303,
+      "recall": 0.9075,
+      "f1": 0.9074947965823077,
+      "roc_auc": 0.9752500000000001
+    },
+    "random_forest": {
+      "accuracy": 0.8975,
+      "precision": 0.8975099377484438,
+      "recall": 0.8975,
+      "f1": 0.8974993593709959,
+      "roc_auc": 0.963775
+    }
+  },
+  "limitations": [
+    "Synthetic data used; results demonstrate pipeline functionality, not educational outcomes.",
+    "Single train-test split used; cross-validation recommended for robust statistical testing."
+  ],
+  "timestamp": "2026-10-06T14:22:06.273997+00:00"
+}

@@ -1,0 +1,143 @@
+{
+  "generated_at_utc": "2026-12-10T02:59:59.378118+00:00",
+  "scope": {
+    "total_students_in_corpus": 784309,
+    "sampled_students_requested": 10000,
+    "sampled_students_processed": 10000,
+    "raw_interactions_in_sample": 1144377,
+    "random_seed": 42,
+    "note": "Representative deterministic sample of real KT1 files; never claimed as full 784,309-student run."
+  },
+  "label_free_features_computed": [
+    "elapsed_time",
+    "total_attempts",
+    "average_response_time",
+    "rolling_recent_response_time",
+    "inter_attempt_gap_seconds",
+    "question_attempt_number",
+    "session_question_index"
+  ],
+  "blocked_supervised_features": [
+    "previous_accuracy",
+    "recent_accuracy",
+    "consecutive_wrong"
+  ],
+  "student_behavioral_summary": {
+    "median_total_interactions": 12.0,
+    "mean_total_interactions": 114.44,
+    "median_unique_questions": 11.0,
+    "mean_repeat_attempt_rate": 0.0471,
+    "median_sessions_per_student": 11.0,
+    "median_questions_per_session": 1.0,
+    "median_elapsed_ms": 21000.0,
+    "median_active_span_days": 0.007
+  },
+  "unsupervised_clustering": {
+    "task_type": "UNSUPERVISED_BEHAVIORAL_CLUSTERING (NOT_CORRECTNESS_PREDICTION)",
+    "eligible_students": 8767,
+    "min_interactions_filter": 5,
+    "candidates": [
+      {
+        "k": 2,
+        "silhouette_score": 0.4347,
+        "calinski_harabasz_score": 4654.27,
+        "davies_bouldin_score": 1.0288
+      },
+      {
+        "k": 3,
+        "silhouette_score": 0.4393,
+        "calinski_harabasz_score": 4202.39,
+        "davies_bouldin_score": 0.9106
+      },
+      {
+        "k": 4,
+        "silhouette_score": 0.5024,
+        "calinski_harabasz_score": 4664.43,
+        "davies_bouldin_score": 0.8126
+      },
+      {
+        "k": 5,
+        "silhouette_score": 0.5091,
+        "calinski_harabasz_score": 5035.43,
+        "davies_bouldin_score": 0.6745
+      },
+      {
+        "k": 6,
+        "silhouette_score": 0.5072,
+        "calinski_harabasz_score": 5352.73,
+        "davies_bouldin_score": 0.7888
+      }
+    ],
+    "selected_k": 5,
+    "clusters": [
+      {
+        "cluster_id": 0,
+        "student_count": 1912,
+        "share_pct": 21.81,
+        "median_interactions": 185.0,
+        "median_unique_questions": 167.5,
+        "mean_repeat_rate": 0.0841,
+        "median_elapsed_ms": 20000.0,
+        "median_span_days": 57.72,
+        "mean_q_per_session": 1.23
+      },
+      {
+        "cluster_id": 1,
+        "student_count": 1457,
+        "share_pct": 16.62,
+        "median_interactions": 30.0,
+        "median_unique_questions": 30.0,
+        "mean_repeat_rate": 0.0047,
+        "median_elapsed_ms": 23000.0,
+        "median_span_days": 0.01,
+        "mean_q_per_session": 1.76
+      },
+      {
+        "cluster_id": 2,
+        "student_count": 4799,
+        "share_pct": 54.74,
+        "median_interactions": 8.0,
+        "median_unique_questions": 8.0,
+        "mean_repeat_rate": 0.0036,
+        "median_elapsed_ms": 21000.0,
+        "median_span_days": 0.0,
+        "mean_q_per_session": 1.01
+      },
+      {
+        "cluster_id": 3,
+        "student_count": 579,
+        "share_pct": 6.6,
+        "median_interactions": 18.0,
+        "median_unique_questions": 10.0,
+        "mean_repeat_rate": 0.4624,
+        "median_elapsed_ms": 22000.0,
+        "median_span_days": 2.47,
+        "mean_q_per_session": 1.03
+      },
+      {
+        "cluster_id": 4,
+        "student_count": 20,
+        "share_pct": 0.23,
+        "median_interactions": 9.0,
+        "median_unique_questions": 9.0,
+        "mean_repeat_rate": 0.0035,
+        "median_elapsed_ms": 0.0,
+        "median_span_days": 0.0,
+        "mean_q_per_session": 1.05
+      }
+    ]
+  },
+  "anomaly_detection": {
+    "task_type": "UNSUPERVISED_ANOMALY_DETECTION (NOT_SUPERVISED_ACCURACY)",
+    "raw_sampled_interactions": 1144377,
+    "rule_based_zero_ms_count": 2707,
+    "rule_based_zero_ms_rate": 0.00237,
+    "rule_based_idle_gt_1h_count": 16,
+    "rule_based_idle_gt_1h_rate": 1e-05,
+    "isolation_forest_sample_size": 50000,
+    "isolation_forest_contamination": 0.05,
+    "isolation_forest_flagged_count": 2500,
+    "isolation_forest_flagged_median_elapsed_ms": 14000.0,
+    "isolation_forest_normal_median_elapsed_ms": 20750.0
+  }
+}

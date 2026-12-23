@@ -1,0 +1,46 @@
+{
+  "generated_at_utc": "2026-12-16T08:39:06.086946+00:00",
+  "dataset": "EdNet-KT1",
+  "total_supervised_evaluations": 21,
+  "models_evaluated": [
+    "dummy_baseline",
+    "lightgbm",
+    "logistic_regression",
+    "random_forest",
+    "xgboost"
+  ],
+  "protocols": {
+    "Protocol_A": "Chronological 80/10/10 split (915,238 train / 114,405 val / 114,405 test across 946 test students)",
+    "Protocol_B": "Student-wise disjoint 80/10/10 split (925,220 train / 104,727 val / 114,101 test across 1,000 unseen test students)"
+  },
+  "saved_pkl_artifacts_verified": {
+    "baseline_protocol_a": [
+      "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\chrono_dummy_baseline_v20261210_135800.pkl",
+      "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\chrono_logistic_regression_v20261210_135800.pkl",
+      "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\chrono_random_forest_v20261210_135800.pkl",
+      "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\chrono_xgboost_v20261210_135800.pkl",
+      "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\chrono_lightgbm_v20261210_135800.pkl"
+    ],
+    "baseline_protocol_b": [
+      "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\student_dummy_baseline_v20261210_140734.pkl",
+      "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\student_logistic_regression_v20261210_140734.pkl",
+      "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\student_random_forest_v20261210_140734.pkl",
+      "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\student_xgboost_v20261210_140734.pkl",
+      "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\student_lightgbm_v20261210_140734.pkl"
+    ],
+    "tuned_protocol_b_best": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\experiments\\hyperparameter_tuning\\models\\best_tuned_ednet_model.pkl"
+  },
+  "unsupervised_behavioral_models": {
+    "kmeans": {
+      "eligible_students": 8767,
+      "selected_k": 5,
+      "silhouette_score": 0.5091
+    },
+    "isolation_forest": {
+      "sample_size": 50000,
+      "contamination": 0.05,
+      "flagged_count": 2500
+    }
+  },
+  "excluded_non_ednet_models": "backend/models/ (synthetic N=20 Python programming curriculum demo artifacts) intentionally excluded from EdNet-KT1 evaluation."
+}

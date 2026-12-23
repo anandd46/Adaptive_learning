@@ -1,0 +1,31 @@
+{
+  "__WARNING__": "DEMO / DEVELOPMENT ASSESSMENT - NOT VALIDATED FOR HUMAN RESEARCH",
+  "assessments": [
+    {
+      "title": "Python Basics Pre-Test",
+      "version": "v1.0",
+      "subject": "Python",
+      "status": "PUBLISHED",
+      "questions": [
+        {
+          "question_text": "What is the output of `type(5)` in Python?",
+          "question_type": "multiple_choice",
+          "options": ["<class 'int'>", "<class 'float'>", "<class 'str'>", "<class 'type'>"],
+          "correct_answer": "<class 'int'>",
+          "difficulty": "beginner",
+          "points": 1,
+          "order_index": 1
+        },
+        {
+          "question_text": "Which of the following is used to define a block of code in Python?",
+          "question_type": "multiple_choice",
+          "options": ["Indentation", "Curly braces", "Parentheses", "Square brackets"],
+          "correct_answer": "Indentation",
+          "difficulty": "beginner",
+          "points": 1,
+          "order_index": 2
+        }
+      ]
+    }
+  ]
+}

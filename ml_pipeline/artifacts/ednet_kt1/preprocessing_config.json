@@ -1,0 +1,18 @@
+{
+  "scaler": "StandardScaler (applied inside Pipeline for LogisticRegression, fitted on train split only)",
+  "missing_value_imputation": "0.0 for initial attempts (pre-history defaults)",
+  "feature_columns": [
+    "elapsed_time",
+    "total_attempts",
+    "previous_accuracy",
+    "recent_accuracy",
+    "average_response_time",
+    "consecutive_wrong",
+    "question_attempt_number",
+    "rolling_recent_response_time",
+    "inter_attempt_gap_seconds",
+    "session_question_index"
+  ],
+  "target_column": "is_correct",
+  "random_seed": 42
+}

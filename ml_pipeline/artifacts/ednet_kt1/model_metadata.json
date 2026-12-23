@@ -1,0 +1,157 @@
+{
+  "best_model_name": "xgboost",
+  "model_version": "20261210_140734",
+  "selected_on_protocol": "student",
+  "selection_criterion": "Highest validation (roc_auc, f1_macro, pr_auc); test never used for tuning/selection",
+  "domain": "ednet_kt1_toeic_english",
+  "feature_columns": [
+    "elapsed_time",
+    "total_attempts",
+    "previous_accuracy",
+    "recent_accuracy",
+    "average_response_time",
+    "consecutive_wrong",
+    "question_attempt_number",
+    "rolling_recent_response_time",
+    "inter_attempt_gap_seconds",
+    "session_question_index"
+  ],
+  "target_column": "is_correct",
+  "hyperparameters": {
+    "n_estimators": 200,
+    "max_depth": 6,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "scale_pos_weight": 0.5306,
+    "tree_method": "hist",
+    "random_state": 42
+  },
+  "test_metrics": {
+    "accuracy": 0.6299,
+    "precision": 0.744,
+    "recall": 0.6557,
+    "specificity": 0.582,
+    "f1_score": 0.697,
+    "f1_macro": 0.6107,
+    "brier_score": 0.2269,
+    "calibration_ece": 0.1303,
+    "confusion_matrix": [
+      [
+        23283,
+        16719
+      ],
+      [
+        25514,
+        48585
+      ]
+    ],
+    "per_class": {
+      "incorrect_0": {
+        "precision": 0.4771399881140234,
+        "recall": 0.5820458977051147,
+        "f1-score": 0.5243977972724918,
+        "support": 40002.0
+      },
+      "correct_1": {
+        "precision": 0.7439819919147372,
+        "recall": 0.6556768647350166,
+        "f1-score": 0.6970438225863145,
+        "support": 74099.0
+      }
+    },
+    "inference_time_ms": 637.914,
+    "roc_auc": 0.6661,
+    "pr_auc": 0.7728,
+    "bootstrap_95ci": {
+      "accuracy_ci95": [
+        0.6196,
+        0.631
+      ],
+      "f1_ci95": [
+        0.6895,
+        0.7001
+      ],
+      "roc_auc_ci95": [
+        0.6538,
+        0.6674
+      ]
+    }
+  },
+  "val_metrics": {
+    "accuracy": 0.638,
+    "precision": 0.7538,
+    "recall": 0.6578,
+    "specificity": 0.6011,
+    "f1_score": 0.7026,
+    "f1_macro": 0.6201,
+    "brier_score": 0.2249,
+    "calibration_ece": 0.1373,
+    "confusion_matrix": [
+      [
+        22038,
+        14622
+      ],
+      [
+        23290,
+        44777
+      ]
+    ],
+    "per_class": {
+      "incorrect_0": {
+        "precision": 0.4861895517119661,
+        "recall": 0.6011456628477905,
+        "f1-score": 0.5375908669561399,
+        "support": 36660.0
+      },
+      "correct_1": {
+        "precision": 0.7538342396336639,
+        "recall": 0.6578371310620418,
+        "f1-score": 0.7025716661698022,
+        "support": 68067.0
+      }
+    },
+    "inference_time_ms": 598.028,
+    "roc_auc": 0.6792,
+    "pr_auc": 0.7804
+  },
+  "train_metrics": {
+    "accuracy": 0.635,
+    "precision": 0.7594,
+    "recall": 0.6444,
+    "specificity": 0.6172,
+    "f1_score": 0.6972,
+    "f1_macro": 0.6189,
+    "brier_score": 0.2242,
+    "calibration_ece": 0.1367,
+    "confusion_matrix": [
+      [
+        21470,
+        13317
+      ],
+      [
+        23187,
+        42026
+      ]
+    ],
+    "per_class": {
+      "incorrect_0": {
+        "precision": 0.4807756902613252,
+        "recall": 0.6171845804467186,
+        "f1-score": 0.5405065203161976,
+        "support": 34787.0
+      },
+      "correct_1": {
+        "precision": 0.7593733624848671,
+        "recall": 0.6444420590986459,
+        "f1-score": 0.6972029596204253,
+        "support": 65213.0
+      }
+    },
+    "inference_time_ms": 679.386,
+    "roc_auc": 0.682,
+    "pr_auc": 0.7906
+  },
+  "artifact_path": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\best_ednet_kt1_model.pkl"
+}

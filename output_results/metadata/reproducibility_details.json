@@ -1,0 +1,20 @@
+{
+  "execution_timestamp_utc": "2026-12-16T08:39:06.107347+00:00",
+  "duration_sec": 108.49,
+  "library_versions": {
+    "python": "3.12.10",
+    "sklearn": "1.5.1",
+    "xgboost": "3.4.0",
+    "lightgbm": "4.7.0",
+    "shap": "0.52.0",
+    "scipy": "1.13.1",
+    "pandas": "3.0.5",
+    "numpy": "2.2.6",
+    "joblib": "1.5.3"
+  },
+  "matplotlib_version": "3.11.1",
+  "python_version": "3.12.10",
+  "reproduce_command": "python output_results/metadata/run_evaluation_export.py",
+  "bw_regeneration_utc": "2026-12-16T08:52:14.144543+00:00",
+  "style": "Black-and-White Academic Print Styling (300 DPI)"
+}

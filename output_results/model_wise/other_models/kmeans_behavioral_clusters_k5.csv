@@ -1,0 +1,6 @@
+cluster_id,student_count,share_pct,median_interactions,median_unique_questions,mean_repeat_rate,median_elapsed_ms,median_span_days,mean_q_per_session
+0,1912,21.81,185.0,167.5,0.0841,20000.0,57.72,1.23
+1,1457,16.62,30.0,30.0,0.0047,23000.0,0.01,1.76
+2,4799,54.74,8.0,8.0,0.0036,21000.0,0.0,1.01
+3,579,6.6,18.0,10.0,0.4624,22000.0,2.47,1.03
+4,20,0.23,9.0,9.0,0.0035,0.0,0.0,1.05

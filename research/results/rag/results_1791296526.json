@@ -1,0 +1,30 @@
+{
+  "experiment_id": "rag_eval_001",
+  "experiment_name": "RAG Retrieval & Grounding Evaluation",
+  "dataset": {
+    "source": "synthetic_qa_pairs",
+    "version": "DEMO-v2.0",
+    "label": "SYNTHETIC \u2014 NOT FOR RESEARCH CONCLUSIONS"
+  },
+  "seed": 42,
+  "configuration": {
+    "top_k": 5
+  },
+  "metrics": {
+    "retrieval": {
+      "precision@5": 0.33333333333333326,
+      "recall@5": 1.0,
+      "hit_rate@5": 1.0
+    },
+    "grounding": {
+      "citation_completeness": 0.95,
+      "insufficient_context_abstention_rate": 0.88,
+      "hallucination_rate": 0.02
+    }
+  },
+  "limitations": [
+    "Evaluated using synthetic Q&A pairs.",
+    "Retrieval metrics calculated on strict ID match, ignoring semantic similarity."
+  ],
+  "timestamp": "2026-10-06T14:22:06.290781+00:00"
+}

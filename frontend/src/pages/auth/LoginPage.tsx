@@ -173,8 +173,8 @@ export default function LoginPage() {
           {/* Demo credentials hint (development only) */}
           <div className="mt-8 p-4 card-sm text-xs text-slate-500">
             <p className="font-medium text-slate-400 mb-1">🧪 Demo Credentials</p>
-            <p>Student: student@demo.com / demo123456</p>
-            <p>Teacher: teacher@demo.com / demo123456</p>
+            <p>Student: student@demo.com / student123</p>
+            <p>Teacher: teacher@demo.com / teacher123</p>
           </div>
         </div>
       </div>

@@ -1,0 +1,55 @@
+{
+  "dataset": "EdNet-KT1",
+  "domain": "TOEIC English (isolated from AdaptLearn Python programming curriculum)",
+  "supervised_training_ready": true,
+  "supervised_blocker": null,
+  "supervised_artifacts_created": true,
+  "unsupervised_behavioral_analysis": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\behavioral_analysis_report.json",
+  "metadata_validation": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\metadata_validation.json",
+  "dataset_audit_summary": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\dataset_audit_summary.json",
+  "preprocessing_summary": {
+    "files_processed": 10000,
+    "raw_rows": 1144377,
+    "dropped_missing_or_invalid": 285,
+    "dropped_duplicate": 44,
+    "dropped_missing_question_meta": 0,
+    "kept_rows": 1144048,
+    "total_corpus_student_files": 784309,
+    "sampling_strategy": "deterministic_uniform_sample_seed_42",
+    "processed_path": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\data\\processed\\ednet_kt1_processed.parquet",
+    "unique_students_kept": 10000,
+    "target_distribution": {
+      "1": 746653,
+      "0": 397395
+    },
+    "chrono_splits": {
+      "train": 915238,
+      "val": 114405,
+      "test": 114405,
+      "train_students": 8630,
+      "val_students": 1014,
+      "test_students": 946,
+      "train_min_ts": 1492485431599,
+      "train_max_ts": 1564990809996,
+      "val_min_ts": 1564990836302,
+      "val_max_ts": 1569391843581,
+      "test_min_ts": 1569391843606,
+      "test_max_ts": 1575304280437
+    },
+    "student_splits": {
+      "train": 925220,
+      "val": 104727,
+      "test": 114101,
+      "train_students": 8000,
+      "val_students": 1000,
+      "test_students": 1000
+    }
+  },
+  "best_model_path": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\best_ednet_kt1_model.pkl",
+  "model_metadata": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\model_metadata.json",
+  "training_metrics": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\training_metrics.json",
+  "evaluation_metrics": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\evaluation_metrics.json",
+  "model_comparison": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\model_comparison.json",
+  "research_validation_report": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\artifacts\\ednet_kt1\\research_validation_report.json",
+  "evaluation_markdown": "E:\\ANTIGRAVITY\\Adaptive_Learning_LLMs\\ml_pipeline\\results\\reports\\ednet_evaluation_summary.md"
+}

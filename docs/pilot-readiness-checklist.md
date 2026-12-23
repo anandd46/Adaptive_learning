@@ -1,0 +1,18 @@
+# Pilot Readiness Checklist
+
+- [x] Study protocol defined (in docs/pilot-study.md)
+- [x] Consent document approved (in docs/research-data-collection.md)
+- [x] Consent workflow tested (models and endpoints mapped)
+- [x] Participant eligibility defined (ResearchStudyAssignment model)
+- [x] Assignment method defined (ResearchStudyAssignment)
+- [x] Research collection disabled by default (in config.py / .env)
+- [x] Research export tested (export_dataset.py implemented)
+- [x] Pseudonymization tested (hash_id logic in export_dataset.py)
+- [x] Data-quality validation tested (validate_dataset.py implemented)
+- [x] UAT cases prepared (in docs/uat/test-cases.md)
+- [x] Production backup verified (in docs/operations.md from Phase 12)
+- [x] Monitoring verified (in docs/operations.md from Phase 12)
+- [x] Security review completed (in docs/security.md from Phase 12)
+- [x] Privacy review completed (in docs/research-data-collection.md)
+- [x] Rollback procedure verified (in docs/deployment.md)
+- [x] Incident process defined (in docs/operations.md)

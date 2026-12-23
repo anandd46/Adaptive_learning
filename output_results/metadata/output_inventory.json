@@ -1,0 +1,703 @@
+{
+  "total_files": 127,
+  "csv_count": 37,
+  "png_count": 77,
+  "graphs_count": 35,
+  "confusion_matrices_protocol_A": 10,
+  "confusion_matrices_protocol_B": 11,
+  "markdown_reports_count": 8,
+  "verified_markdown_links": 140,
+  "broken_markdown_links": 0,
+  "cm_checksum_verified_rows": 21,
+  "csv_files": {
+    "model_wise/lightgbm/lightgbm_baseline_feature_importance.csv": {
+      "rows": 20,
+      "cols": 6
+    },
+    "model_wise/lightgbm/lightgbm_confusion_matrices.csv": {
+      "rows": 4,
+      "cols": 23
+    },
+    "model_wise/lightgbm/lightgbm_hyperparameter_trials.csv": {
+      "rows": 24,
+      "cols": 10
+    },
+    "model_wise/lightgbm/lightgbm_metrics.csv": {
+      "rows": 4,
+      "cols": 42
+    },
+    "model_wise/logistic_regression/logistic_regression_baseline_feature_importance.csv": {
+      "rows": 20,
+      "cols": 6
+    },
+    "model_wise/logistic_regression/logistic_regression_confusion_matrices.csv": {
+      "rows": 4,
+      "cols": 23
+    },
+    "model_wise/logistic_regression/logistic_regression_hyperparameter_trials.csv": {
+      "rows": 16,
+      "cols": 10
+    },
+    "model_wise/logistic_regression/logistic_regression_metrics.csv": {
+      "rows": 4,
+      "cols": 42
+    },
+    "model_wise/other_models/dummy_baseline_confusion_matrices.csv": {
+      "rows": 2,
+      "cols": 23
+    },
+    "model_wise/other_models/dummy_baseline_metrics.csv": {
+      "rows": 2,
+      "cols": 42
+    },
+    "model_wise/other_models/isolation_forest_anomaly_summary.csv": {
+      "rows": 1,
+      "cols": 11
+    },
+    "model_wise/other_models/kmeans_behavioral_clusters_k5.csv": {
+      "rows": 5,
+      "cols": 9
+    },
+    "model_wise/random_forest/random_forest_baseline_feature_importance.csv": {
+      "rows": 20,
+      "cols": 6
+    },
+    "model_wise/random_forest/random_forest_confusion_matrices.csv": {
+      "rows": 4,
+      "cols": 23
+    },
+    "model_wise/random_forest/random_forest_hyperparameter_trials.csv": {
+      "rows": 16,
+      "cols": 10
+    },
+    "model_wise/random_forest/random_forest_metrics.csv": {
+      "rows": 4,
+      "cols": 42
+    },
+    "model_wise/xgboost/xgboost_baseline_feature_importance.csv": {
+      "rows": 20,
+      "cols": 6
+    },
+    "model_wise/xgboost/xgboost_confusion_matrices.csv": {
+      "rows": 7,
+      "cols": 23
+    },
+    "model_wise/xgboost/xgboost_hyperparameter_trials.csv": {
+      "rows": 24,
+      "cols": 10
+    },
+    "model_wise/xgboost/xgboost_metrics.csv": {
+      "rows": 7,
+      "cols": 42
+    },
+    "model_wise/xgboost/xgboost_shap_importance.csv": {
+      "rows": 34,
+      "cols": 4
+    },
+    "tables/All_Model_Metrics.csv": {
+      "rows": 21,
+      "cols": 42
+    },
+    "tables/Calibration_Results.csv": {
+      "rows": 3,
+      "cols": 7
+    },
+    "tables/Class_Imbalance_Results.csv": {
+      "rows": 4,
+      "cols": 12
+    },
+    "tables/Confusion_Matrix_Values.csv": {
+      "rows": 21,
+      "cols": 23
+    },
+    "tables/Dataset_Statistics.csv": {
+      "rows": 12,
+      "cols": 4
+    },
+    "tables/Feature_Ablation_Results.csv": {
+      "rows": 10,
+      "cols": 12
+    },
+    "tables/Feature_Importance_Comparison.csv": {
+      "rows": 80,
+      "cols": 6
+    },
+    "tables/Hyperparameter_Results.csv": {
+      "rows": 80,
+      "cols": 10
+    },
+    "tables/Learning_Curve_Data.csv": {
+      "rows": 6,
+      "cols": 4
+    },
+    "tables/PR_Curve_Data.csv": {
+      "rows": 2514,
+      "cols": 5
+    },
+    "tables/Protocol_A_Metrics.csv": {
+      "rows": 10,
+      "cols": 42
+    },
+    "tables/Protocol_B_Metrics.csv": {
+      "rows": 11,
+      "cols": 42
+    },
+    "tables/ROC_Curve_Data.csv": {
+      "rows": 2515,
+      "cols": 5
+    },
+    "tables/SHAP_Global_Importance.csv": {
+      "rows": 34,
+      "cols": 4
+    },
+    "tables/Statistical_Comparison_Results.csv": {
+      "rows": 11,
+      "cols": 16
+    },
+    "tables/Threshold_Optimization.csv": {
+      "rows": 9,
+      "cols": 9
+    }
+  },
+  "png_files": {
+    "confusion_matrices/protocol_A/cm_protocol_a_baseline_dummy_baseline.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 123645
+    },
+    "confusion_matrices/protocol_A/cm_protocol_a_baseline_lightgbm.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 128540
+    },
+    "confusion_matrices/protocol_A/cm_protocol_a_baseline_logistic_regression.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 127986
+    },
+    "confusion_matrices/protocol_A/cm_protocol_a_baseline_random_forest.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 130718
+    },
+    "confusion_matrices/protocol_A/cm_protocol_a_baseline_xgboost.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 128608
+    },
+    "confusion_matrices/protocol_A/cm_protocol_a_tuned_lightgbm.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 128721
+    },
+    "confusion_matrices/protocol_A/cm_protocol_a_tuned_logistic_regression.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 127802
+    },
+    "confusion_matrices/protocol_A/cm_protocol_a_tuned_random_forest.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 132646
+    },
+    "confusion_matrices/protocol_A/cm_protocol_a_tuned_xgboost.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 130766
+    },
+    "confusion_matrices/protocol_A/cm_protocol_a_tuned_xgboost_platt_t064.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 131413
+    },
+    "confusion_matrices/protocol_B/cm_protocol_b_baseline_dummy_baseline.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 124591
+    },
+    "confusion_matrices/protocol_B/cm_protocol_b_baseline_lightgbm.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 129742
+    },
+    "confusion_matrices/protocol_B/cm_protocol_b_baseline_logistic_regression.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 131468
+    },
+    "confusion_matrices/protocol_B/cm_protocol_b_baseline_random_forest.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 132792
+    },
+    "confusion_matrices/protocol_B/cm_protocol_b_baseline_xgboost.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 127678
+    },
+    "confusion_matrices/protocol_B/cm_protocol_b_tuned_lightgbm.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 129741
+    },
+    "confusion_matrices/protocol_B/cm_protocol_b_tuned_logistic_regression.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 130380
+    },
+    "confusion_matrices/protocol_B/cm_protocol_b_tuned_random_forest.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 130600
+    },
+    "confusion_matrices/protocol_B/cm_protocol_b_tuned_xgboost.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 132073
+    },
+    "confusion_matrices/protocol_B/cm_protocol_b_tuned_xgboost_platt_t039.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 134152
+    },
+    "confusion_matrices/protocol_B/cm_protocol_b_tuned_xgboost_platt_t063.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 131904
+    },
+    "graphs/calibration_curves.png": {
+      "size_px": [
+        4050,
+        1650
+      ],
+      "bytes": 459220
+    },
+    "graphs/evaluation_metrics_heatmap.png": {
+      "size_px": [
+        3750,
+        2760
+      ],
+      "bytes": 594190
+    },
+    "graphs/feature_ablation_comparison.png": {
+      "size_px": [
+        4350,
+        1560
+      ],
+      "bytes": 326040
+    },
+    "graphs/feature_importance.png": {
+      "size_px": [
+        4500,
+        1740
+      ],
+      "bytes": 348111
+    },
+    "graphs/hyperparameter_tuning.png": {
+      "size_px": [
+        4350,
+        1560
+      ],
+      "bytes": 338347
+    },
+    "graphs/learning_curve.png": {
+      "size_px": [
+        2550,
+        1500
+      ],
+      "bytes": 163094
+    },
+    "graphs/model_accuracy_comparison.png": {
+      "size_px": [
+        4050,
+        1560
+      ],
+      "bytes": 311234
+    },
+    "graphs/performance_protocol_A.png": {
+      "size_px": [
+        4350,
+        1740
+      ],
+      "bytes": 500703
+    },
+    "graphs/performance_protocol_B.png": {
+      "size_px": [
+        4350,
+        1740
+      ],
+      "bytes": 524960
+    },
+    "graphs/precision_recall_curves.png": {
+      "size_px": [
+        4050,
+        1680
+      ],
+      "bytes": 544675
+    },
+    "graphs/precision_recall_curves_protocol_a.png": {
+      "size_px": [
+        2220,
+        1680
+      ],
+      "bytes": 257655
+    },
+    "graphs/precision_recall_curves_protocol_b.png": {
+      "size_px": [
+        2220,
+        1680
+      ],
+      "bytes": 316218
+    },
+    "graphs/precision_recall_f1_comparison.png": {
+      "size_px": [
+        4650,
+        1680
+      ],
+      "bytes": 431120
+    },
+    "graphs/protocol_comparison.png": {
+      "size_px": [
+        4050,
+        1590
+      ],
+      "bytes": 321281
+    },
+    "graphs/roc_auc_comparison.png": {
+      "size_px": [
+        4050,
+        1560
+      ],
+      "bytes": 323305
+    },
+    "graphs/roc_curves.png": {
+      "size_px": [
+        4050,
+        1680
+      ],
+      "bytes": 562855
+    },
+    "graphs/roc_curves_protocol_a.png": {
+      "size_px": [
+        2220,
+        1680
+      ],
+      "bytes": 267899
+    },
+    "graphs/roc_curves_protocol_b.png": {
+      "size_px": [
+        2220,
+        1680
+      ],
+      "bytes": 327944
+    },
+    "graphs/roc_individual_protocol_a_dummy_baseline.png": {
+      "size_px": [
+        1860,
+        1500
+      ],
+      "bytes": 178096
+    },
+    "graphs/roc_individual_protocol_a_lightgbm.png": {
+      "size_px": [
+        1860,
+        1500
+      ],
+      "bytes": 178216
+    },
+    "graphs/roc_individual_protocol_a_logistic_regression.png": {
+      "size_px": [
+        1860,
+        1500
+      ],
+      "bytes": 179995
+    },
+    "graphs/roc_individual_protocol_a_random_forest.png": {
+      "size_px": [
+        1860,
+        1500
+      ],
+      "bytes": 181815
+    },
+    "graphs/roc_individual_protocol_a_xgboost.png": {
+      "size_px": [
+        1860,
+        1500
+      ],
+      "bytes": 176762
+    },
+    "graphs/roc_individual_protocol_b_dummy_baseline.png": {
+      "size_px": [
+        1860,
+        1500
+      ],
+      "bytes": 179624
+    },
+    "graphs/roc_individual_protocol_b_lightgbm.png": {
+      "size_px": [
+        1860,
+        1500
+      ],
+      "bytes": 178891
+    },
+    "graphs/roc_individual_protocol_b_logistic_regression.png": {
+      "size_px": [
+        1860,
+        1500
+      ],
+      "bytes": 181766
+    },
+    "graphs/roc_individual_protocol_b_random_forest.png": {
+      "size_px": [
+        1860,
+        1500
+      ],
+      "bytes": 183423
+    },
+    "graphs/roc_individual_protocol_b_tuned_xgboost_raw.png": {
+      "size_px": [
+        1860,
+        1500
+      ],
+      "bytes": 186646
+    },
+    "graphs/roc_individual_protocol_b_xgboost.png": {
+      "size_px": [
+        1860,
+        1500
+      ],
+      "bytes": 178163
+    },
+    "graphs/shap_dependence_plots.png": {
+      "size_px": [
+        4650,
+        1440
+      ],
+      "bytes": 629344
+    },
+    "graphs/shap_global_importance.png": {
+      "size_px": [
+        2760,
+        1800
+      ],
+      "bytes": 218051
+    },
+    "graphs/shap_local_explanations.png": {
+      "size_px": [
+        4350,
+        1620
+      ],
+      "bytes": 321641
+    },
+    "graphs/shap_summary.png": {
+      "size_px": [
+        2400,
+        2250
+      ],
+      "bytes": 310920
+    },
+    "graphs/threshold_optimization.png": {
+      "size_px": [
+        2850,
+        1560
+      ],
+      "bytes": 268619
+    },
+    "graphs/training_vs_testing_performance.png": {
+      "size_px": [
+        4650,
+        1680
+      ],
+      "bytes": 538655
+    },
+    "model_wise/lightgbm/cm_protocol_a_baseline_lightgbm.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 128540
+    },
+    "model_wise/lightgbm/cm_protocol_a_tuned_lightgbm.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 128721
+    },
+    "model_wise/lightgbm/cm_protocol_b_baseline_lightgbm.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 129742
+    },
+    "model_wise/lightgbm/cm_protocol_b_tuned_lightgbm.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 129741
+    },
+    "model_wise/logistic_regression/cm_protocol_a_baseline_logistic_regression.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 127986
+    },
+    "model_wise/logistic_regression/cm_protocol_a_tuned_logistic_regression.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 127802
+    },
+    "model_wise/logistic_regression/cm_protocol_b_baseline_logistic_regression.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 131468
+    },
+    "model_wise/logistic_regression/cm_protocol_b_tuned_logistic_regression.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 130380
+    },
+    "model_wise/other_models/cm_protocol_a_baseline_dummy_baseline.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 123645
+    },
+    "model_wise/other_models/cm_protocol_b_baseline_dummy_baseline.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 124591
+    },
+    "model_wise/random_forest/cm_protocol_a_baseline_random_forest.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 130718
+    },
+    "model_wise/random_forest/cm_protocol_a_tuned_random_forest.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 132646
+    },
+    "model_wise/random_forest/cm_protocol_b_baseline_random_forest.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 132792
+    },
+    "model_wise/random_forest/cm_protocol_b_tuned_random_forest.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 130600
+    },
+    "model_wise/xgboost/cm_protocol_a_baseline_xgboost.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 128608
+    },
+    "model_wise/xgboost/cm_protocol_a_tuned_xgboost.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 130766
+    },
+    "model_wise/xgboost/cm_protocol_a_tuned_xgboost_platt_t064.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 131413
+    },
+    "model_wise/xgboost/cm_protocol_b_baseline_xgboost.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 127678
+    },
+    "model_wise/xgboost/cm_protocol_b_tuned_xgboost.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 132073
+    },
+    "model_wise/xgboost/cm_protocol_b_tuned_xgboost_platt_t039.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 134152
+    },
+    "model_wise/xgboost/cm_protocol_b_tuned_xgboost_platt_t063.png": {
+      "size_px": [
+        1740,
+        1470
+      ],
+      "bytes": 131904
+    }
+  }
+}
